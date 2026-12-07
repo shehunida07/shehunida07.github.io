@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tirana Gati</title>
+<meta name="claude:search" content="Prototip i një faqeje emergjencash për banorët e Tiranës. Ka gjenerator plani familjar, test vetëvlerësimi me 10 pyetje, udhëzues hap pas hapi për tërmet, zjarr, përmbytje dhe nxehtësi, dhe një mesazh të gatshëm 'Jam mirë'. Ngjan me faqet e përgatitjes civile të qyteteve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: ton i qetë emergjence, e kuqe shqiptare si theks, zona të gjera leximi, një kolonë */
+:root{--bg:#f6f4f1;--card:#ffffff;--ink:#1e2327;--muted:#5b656d;--line:#ddd8d1;--accent:#b3202a;--accent-ink:#ffffff;--ok:#1f7a4d;--warn:#a86400;--font-d:"Bricolage Grotesque",system-ui,sans-serif;--font-b:"Source Sans 3",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191c;--card:#1e2327;--ink:#eceae6;--muted:#a0a9b0;--line:#323a40;--accent:#ee5a63;--accent-ink:#1a0b0d;--ok:#4cc38a;--warn:#e0a24a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15191c;--card:#1e2327;--ink:#eceae6;--muted:#a0a9b0;--line:#323a40;--accent:#ee5a63;--accent-ink:#1a0b0d;--ok:#4cc38a;--warn:#e0a24a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--font-b)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{padding-top:18px;padding-bottom:18px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font:700 34px/1.1 var(--font-d);margin:0;letter-spacing:-.5px}
+.tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:2px 8px}
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sos a{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700}
+.sos a b{font:700 28px/1 var(--font-d)}
+.sos a span{font-size:14px}
+.sos a:focus-visible,.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:16px;background:var(--bg)}
+.nav a:hover{border-color:var(--accent)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Tirana Gati</h1><span class="tag">Prototip</span></div>
+  <p style="margin:0;color:var(--muted)">Përgatitu para emergjencës dhe dije çfarë të bësh gjatë saj. Pa llogari, pa të dhëna në server.</p>
+  <div class="sos" aria-label="Numrat e emergjencës">
+    <a href="tel:127"><b>127</b><span>Urgjenca</span></a>
+    <a href="tel:128"><b>128</b><span>Zjarrfikësit</span></a>
+    <a href="tel:129"><b>129</b><span>Policia</span></a>
+  </div>
+  <nav class="nav" aria-label="Seksionet">
+    <a href="#plani">Plani i Familjes</a><a href="#testi">Sa je gati?</a><a href="#udhezuesit">Çfarë të bëj tani?</a><a href="#jam-mire">Jam mirë</a><a href="#harta">Harta</a><a href="#paneli">Paneli</a>
+  </nav>
+</div></header>
+
+<style>
+section.blk{padding:34px 0 8px}
+section.blk h2{font:700 26px/1.2 var(--font-d);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:4px}
+input[type=text],input[type=number],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.btn{font:700 17px var(--font-b);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.07)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.out{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:16px;margin-top:14px}
+.small{font-size:14px;color:var(--muted)}
+</style>
+<main class="wrap">
+
+<section class="blk" id="plani">
+  <h2>Plani i Familjes</h2>
+  <p class="lead">Përgjigju pesë pyetjeve. Merr një plan që e kopjon, e printon ose e ruan në telefon.</p>
+  <form class="card" id="planForm">
+    <div class="grid">
+      <div><label for="pMeet">1. Ku takoheni nëse humbisni kontaktin?</label><input type="text" id="pMeet" placeholder="p.sh. parku pranë pallatit"></div>
+      <div><label for="pKids">2. Sa fëmijë keni në familje?</label><input type="number" id="pKids" min="0" max="12" value="0"></div>
+      <div><label for="pOld">3. Sa persona të moshuar?</label><input type="number" id="pOld" min="0" max="12" value="0"></div>
+      <div><label for="pPets">4. Keni kafshë shtëpiake?</label><select id="pPets"><option value="0">Jo</option><option value="1">Po</option></select></div>
+      <div><label for="pMob">5. Ka dikush me aftësi të kufizuara ose që ka nevojë për ndihmë?</label><select id="pMob"><option value="0">Jo</option><option value="1">Po</option></select></div>
+      <div><label for="pC1">Kontakt 1 (emër dhe numër)</label><input type="text" id="pC1" placeholder="Nëna, 069 000 0000"></div>
+      <div><label for="pC2">Kontakt 2 (emër dhe numër)</label><input type="text" id="pC2" placeholder="Vëllai, 068 000 0000"></div>
+    </div>
+    <div class="row"><button class="btn" type="submit">Krijo planin</button></div>
+  </form>
+  <div id="planOut" hidden>
+    <div class="out" id="planText" tabindex="0"></div>
+    <div class="row"><button class="btn alt" id="planCopy" type="button">Kopjo planin</button><span class="small" id="planMsg" role="status"></span></div>
+  </div>
+</section>
+
+<section class="blk" id="testi">
+  <h2>Sa je gati?</h2>
+  <p class="lead">10 pyetje, pa regjistrim. Në fund të them nga ku të fillosh.</p>
+  <div class="card" id="quiz"></div>
+</section>
+
+<section class="blk" id="udhezuesit">
+  <h2>Çfarë të bëj tani?</h2>
+  <p class="lead">Hapa të shkurtër. Në versionin e plotë punojnë edhe pa internet.</p>
+  <div class="nav" id="gTabs" role="tablist" aria-label="Rreziku"></div>
+  <div class="card" id="gBody" style="margin-top:12px"></div>
+  <p class="small">Përmbajtje orientuese për prototipin. Në një emergjencë ndiq gjithmonë udhëzimet e autoriteteve.</p>
+</section>
+
+<section class="blk" id="jam-mire">
+  <h2>Jam mirë</h2>
+  <p class="lead">Përgatit një mesazh të shkurtër për familjen. Faqja nuk dërgon asgjë vetë, ti e dërgon nga aplikacioni yt.</p>
+  <div class="card">
+    <label for="jmWhere">Ku ndodhesh? (opsionale)</label>
+    <input type="text" id="jmWhere" placeholder="p.sh. te parku i Liqenit">
+    <div class="out" id="jmText" style="margin-top:12px"></div>
+    <div class="row"><button class="btn" id="jmCopy" type="button">Kopjo mesazhin</button><a class="btn alt" id="jmWa" href="#" style="text-decoration:none" target="_blank" rel="noopener">Hap në WhatsApp</a></div>
+    <p class="small" id="jmMsg" role="status">SMS punon edhe kur interneti mobil është i ngarkuar. Ngjite mesazhin në aplikacionin e SMS-ve.</p>
+  </div>
+</section>
+
+<section class="blk" id="harta">
+  <h2>Harta e Sigurisë</h2>
+  <div class="card">
+    <p style="margin:0">Në zhvillim. Versioni i plotë do të tregojë pikat e grumbullimit, spitalet, zjarrfikësit dhe strehimin për çdo njësi administrative. Prototipi nuk shfaq pika reale, sepse të dhënat zyrtare do t'i kërkohen Bashkisë.</p>
+  </div>
+</section>
+
+<section class="blk" id="paneli">
+  <h2>Paneli për Bashkinë</h2>
+  <p class="lead">Skicë e idesë. Shifrat më poshtë janë shembull, jo të dhëna reale.</p>
+  <div class="card">
+    <table style="width:100%;border-collapse:collapse;font-size:16px">
+      <thead><tr style="text-align:left;border-bottom:2px solid var(--line)"><th style="padding:8px 4px">Njësia (shembull)</th><th style="padding:8px 4px">Banorë 65+</th><th style="padding:8px 4px">Banorë për pikë</th><th style="padding:8px 4px">Prioriteti</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 4px">Njësia A</td><td>18%</td><td>2 400</td><td style="color:var(--ok);font-weight:700">Mirë</td></tr>
+        <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 4px">Njësia B</td><td>24%</td><td>5 100</td><td style="color:var(--warn);font-weight:700">Shto pika</td></tr>
+        <tr><td style="padding:8px 4px">Njësia C</td><td>21%</td><td>7 800</td><td style="color:var(--accent);font-weight:700">Urgjente</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-bottom:0">Versioni real do të përdorë Censin 2023 të INSTAT sipas njësive administrative dhe pikat e grumbullimit nga Bashkia. Nuk gjurmon asnjë person.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap" style="padding:30px 18px 50px;color:var(--muted);font-size:14px">Prototip për aplikimin në Web Challenge Tirana. Nuk është faqe zyrtare e Bashkisë.</footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function copy(text,msgEl,ok){
+  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');msgEl.textContent=ok}catch(e){msgEl.textContent='Zgjidh tekstin dhe kopjoje me dorë.'}document.body.removeChild(t)}
+  try{navigator.clipboard.writeText(text).then(function(){msgEl.textContent=ok},fallback)}catch(e){fallback()}
+}
+
+/* Plani i familjes */
+$('planForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var kids=+$('pKids').value||0,old=+$('pOld').value||0,pets=$('pPets').value==='1',mob=$('pMob').value==='1';
+  var meet=$('pMeet').value.trim()||'[shkruaj vendin e takimit]';
+  var c1=$('pC1').value.trim()||'[kontakt 1]',c2=$('pC2').value.trim()||'[kontakt 2]';
+  var bag=['Ujë (të paktën për 3 ditë për çdo person)','Ushqim që nuk prishet','Llambë dore dhe bateri rezervë','Radio me bateri ose power bank','Çantë e ndihmës së parë','Kopje të dokumenteve të rëndësishme','Para të gatshme','Batanije dhe rroba të ngrohta','Fishkëllimë'];
+  if(kids)bag.push('Për fëmijët: ushqim, rroba, një lodër dhe ilaçet e tyre');
+  if(old)bag.push('Për të moshuarit: ilaçet e rregullta, syzet dhe çdo pajisje ndihmëse');
+  if(pets)bag.push('Për kafshën: ushqim, ujë, rrip ose kafaz transporti dhe dokumentet e vaksinave');
+  if(mob)bag.push('Pajisjet ndihmëse të nevojshme dhe emrin e një fqinji që mund të ndihmojë');
+  var t='PLANI IM I FAMILJES\n\n';
+  t+='Vendi i takimit: '+meet+'\n';
+  t+='Kontaktet: '+c1+' | '+c2+'\n';
+  t+='Numrat e emergjencës: 127 (urgjenca), 128 (zjarrfikësit), 129 (policia)\n\n';
+  t+='Gjatë dridhjes: përkulu, mbulo kokën dhe qëndro poshtë një tavoline të fortë.\n';
+  t+='Pas dridhjes: dil jashtë, shko në vendin e takimit dhe dërgo mesazhin "Jam mirë".\n';
+  if(kids||old||mob){t+='\nKush ndihmon kë: ';var h=[];if(kids)h.push(kids+' fëmijë');if(old)h.push(old+' të moshuar');if(mob)h.push('personi me nevoja të veçanta');t+='të rritur e caktuar për '+h.join(', ')+'.\n'}
+  t+='\nÇANTA E EMERGJENCËS\n- '+bag.join('\n- ');
+  $('planText').textContent=t;$('planOut').hidden=false;$('planMsg').textContent='';
+  $('planOut').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('planCopy').addEventListener('click',function(){copy($('planText').textContent,$('planMsg'),'U kopjua.')});
+
+/* Testi */
+var Q=[
+['Keni një vend takimi të dakordësuar me familjen?','Bini dakord sot për një vend të qartë pranë shtëpisë, të sigurt dhe të hapur.'],
+['I dini përmendësh numrat 127, 128 dhe 129?','Shkruaji në celular si favoritë dhe mësoni fëmijët t\'i thonë.'],
+['Keni ujë dhe ushqim për të paktën 3 ditë?','Fillo me ujë të ambalazhuar dhe ushqime që nuk prishen.'],
+['Keni një çantë emergjence të gatshme?','Krijo planin më sipër dhe ndiq listën e çantës.'],
+['Dini ku është pika e grumbullimit më e afërt?','Pyet administratorin e njësisë tënde. Hartën e plotë e ofron versioni i ardhshëm.'],
+['Keni llambë dore dhe radio ose power bank?','Blej një llambë dore dhe mbaje pranë shtratit.'],
+['Dini si të mbyllni gazin, ujin dhe rrymën?','Mëso ku janë çelësat e mbylljes dhe tregoji të gjithë të rriturve.'],
+['Keni një plan për fëmijët, të moshuarit ose kafshët?','Cakto kush ndihmon kë dhe shkruaje në plan.'],
+['Dokumentet (kopje) dhe ilaçet e nevojshme janë gati?','Mbaj kopje të dokumenteve dhe ilaçet kryesore në një vend.'],
+['E keni diskutuar me familjen çfarë bëni gjatë tërmetit?','Bëni një provë 5 minutëshe këtë javë: përkuluni, mbuloni kokën, dilni.']
+];
+var A=[['Po',10],['Pjesërisht',5],['Jo',0]],ans=[],qi=0,qz=$('quiz');
+function band(s){return s>=90?['Shumë gati','Je mirë i përgatitur. Ndihmo një fqinj ose një të moshuar.']:s>=65?['Gati','Ke bazën. Plotëso pak gjëra dhe je shumë mirë.']:s>=35?['Në rrugë të mirë','Ke filluar. Pak veprime të vogla do të ndryshojnë shumë.']:['Fillimi','Mos u shqetëso. Fillo me tre veprimet më poshtë.']}
+function renderQ(){
+  qz.innerHTML='';
+  var p=document.createElement('p');p.className='small';p.style.margin='0 0 6px';p.textContent='Pyetja '+(qi+1)+' nga '+Q.length;qz.appendChild(p);
+  var h=document.createElement('p');h.style.cssText='font-weight:700;font-size:21px;margin:0 0 14px';h.textContent=Q[qi][0];qz.appendChild(h);
+  var r=document.createElement('div');r.className='row';r.style.marginTop='0';
+  A.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=a[0];b.addEventListener('click',function(){ans[qi]=a[1];qi++;qi<Q.length?renderQ():renderR()});r.appendChild(b)});
+  qz.appendChild(r);
+}
+function renderR(){
+  var s=ans.reduce(function(a,b){return a+b},0),b=band(s);
+  qz.innerHTML='';
+  var big=document.createElement('p');big.style.cssText='font:700 44px/1 var(--font-d);margin:0';big.textContent=s+' / 100';qz.appendChild(big);
+  var l=document.createElement('p');l.style.cssText='font-weight:700;font-size:21px;margin:6px 0 4px';l.textContent=b[0];qz.appendChild(l);
+  var d=document.createElement('p');d.style.margin='0 0 12px';d.textContent=b[1];qz.appendChild(d);
+  var weak=Q.map(function(q,i){return{i:i,s:ans[i]}}).filter(function(x){return x.s<10}).sort(function(a,b){return a.s-b.s}).slice(0,3);
+  if(weak.length){var t=document.createElement('p');t.style.cssText='font-weight:700;margin:0 0 6px';t.textContent='Fillo këtu:';qz.appendChild(t);
+    var ul=document.createElement('ul');ul.style.margin='0 0 12px';weak.forEach(function(x){var li=document.createElement('li');li.textContent=Q[x.i][1];ul.appendChild(li)});qz.appendChild(ul)}
+  var bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent='Provo përsëri';bt.addEventListener('click',function(){ans=[];qi=0;renderQ()});qz.appendChild(bt);
+}
+renderQ();
+
+/* Udhëzuesit */
+var G={
+'Tërmet':{during:['Përkulu, mbulo kokën dhe qëndro poshtë një tavoline të fortë ose pranë murit të brendshëm.','Largohu nga dritaret, pasqyrat dhe mobiljet që mund të rrëzohen.','Mos përdor ashensorin.','Nëse je jashtë, shko larg ndërtesave, kabllove dhe pemëve.','Nëse je në makinë, ndalo në një vend të hapur.'],after:['Prit të ndalojë dridhja, pastaj dil jashtë me këpucë.','Nëse ndjen erë gazi, mos ndiz asgjë dhe mbylle gazin nëse mund.','Shko në pikën e grumbullimit dhe qëndro larg ndërtesave të dëmtuara.','Dërgo mesazhin "Jam mirë". Përdor SMS, jo telefonata të gjata.','Mos hyr në ndërtesa të dëmtuara. Pritu për pasdridhje.']},
+'Zjarr':{during:['Thirr 128 sa më shpejt.','Largohu menjëherë dhe mos merr sende.','Nëse ka tym, ec ulur dhe mbaj gojën e hundën të mbuluara me një leckë.','Mbyll dyert pas teje dhe mos përdor ashensorin.','Nëse të merr zjarr veshja, ndalo, shtrihu dhe rrotullohu.'],after:['Mos kthehu brenda deri sa zjarrfikësit ta lejojnë.','Numëro njerëzit që janë me ty dhe njofto zjarrfikësit nëse mungon dikush.']},
+'Përmbytje':{during:['Ngjitu në një kat më të lartë.','Mos ec dhe mos kalo me makinë nëpër ujë të rrjedhshëm.','Nëse është e sigurt, fik rrymën para se uji të arrijë pajisjet.','Mos prek pajisje elektrike të lagura.'],after:['Mos pi ujë të rrjedhshëm deri sa autoritetet të thonë se është i sigurt.','Mos hyr në bodrume të përmbytura.','Thirr 127 nëse dikush është i lënduar.']},
+'Nxehtësi':{during:['Pi ujë shpesh, edhe pa pasur etje.','Qëndro në hije ose në një ambient të freskët gjatë orëve më të nxehta.','Kontrollo të moshuarit, fëmijët dhe fqinjët e vetmuar.','Asnjëherë mos e lër një person ose kafshë në makinë të mbyllur.'],after:['Nëse dikush ka marramendje, të përziera ose lëkurë të nxehtë e të thatë, thirr 127 dhe e çon në hije.']},
+'Pa rrymë ose ujë':{during:['Përdor llambë dore, jo qirinj.','Mos e hap shpesh frigoriferin.','Ruaj ujin e pijshëm dhe ngarko telefonin kur të kesh mundësi.','Mos përdor kurrë furrë gazi apo qymyri brenda për ngrohje.'],after:['Kontrollo ushqimet para se t\'i hash, nëse rryma ka munguar gjatë.']}
+};
+var tabs=$('gTabs'),body=$('gBody');
+function showG(name){
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.k===name);b.style.background=b.dataset.k===name?'var(--accent)':'var(--bg)';b.style.color=b.dataset.k===name?'var(--accent-ink)':'var(--ink)'});
+  var g=G[name];body.innerHTML='';
+  function sec(title,items){var h=document.createElement('p');h.style.cssText='font-weight:700;margin:0 0 6px';h.textContent=title;body.appendChild(h);var ol=document.createElement('ol');ol.style.cssText='margin:0 0 14px;padding-left:22px';items.forEach(function(i){var li=document.createElement('li');li.style.marginBottom='4px';li.textContent=i;ol.appendChild(li)});body.appendChild(ol)}
+  sec('Gjatë',g.during);sec('Pas',g.after);
+}
+Object.keys(G).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.textContent=k;b.style.cssText='border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 16px var(--font-b);cursor:pointer';b.addEventListener('click',function(){showG(k)});tabs.appendChild(b)});
+showG('Tërmet');
+
+/* Jam mirë */
+function jm(){
+  var w=$('jmWhere').value.trim();
+  var t='Jam mirë.'+(w?' Ndodhem këtu: '+w+'.':'')+' Të lutem më shkruaj nëse je mirë.';
+  $('jmText').textContent=t;$('jmWa').href='https://wa.me/?text='+encodeURIComponent(t);
+}
+$('jmWhere').addEventListener('input',jm);jm();
+$('jmCopy').addEventListener('click',function(){copy($('jmText').textContent,$('jmMsg'),'U kopjua. Ngjite në SMS ose në aplikacionin që përdor.')});
+})();
+</script>
+</body>
+</html>

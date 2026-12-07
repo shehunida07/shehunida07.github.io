@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodePath – Interactive Learning</title>
+<meta name="claude:search" content="CodePath is an Albanian-language interactive coding school drawn as a transit map: JavaScript, Python and HTML/CSS lines with lessons as stations. Learners read lessons, write code in a built-in editor that runs automatic tests, take quizzes, track XP, streaks and badges, and ask an AI tutor for explanations tailored to their level. Similar to Codecademy or freeCodeCamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident school — clear instructions, no fluff.
+   IDEA: a city transit map; each language is a line, each lesson a station you ride to.
+   PICTURE: the live route map in the hero, stations filling with colour as you finish them.
+   COLOUR and TYPE: white ground, ink black, three line colours (JS yellow, Python blue, Web orange); Overpass (signage) + Overpass Mono.
+   LAYOUT: modest title above a full-width map, then lines, recommendations, footer; lessons split theory | editor. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5b616b,#9ba4af);--line:light-dark(#e3e5e9,#272c34);--card:light-dark(#f4f5f7,#171b21);--js:#f2c200;--py:#2b6bdc;--web:#e4572e;--ok:#1f9d55;--bad:#d93b3b;--btn:light-dark(#14161a,#eef0f3);--btnInk:light-dark(#fff,#0f1216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em;font-weight:800}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}code,pre,.mono{font-family:"Overpass Mono",ui-monospace,monospace}code{overflow-wrap:anywhere;background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}pre{overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font:600 16px Overpass,sans-serif;cursor:pointer;text-decoration:none}.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--py);outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.nav a.on{background:var(--card)}
+.xp{font:600 14px "Overpass Mono",monospace;background:var(--js);color:#14161a;border-radius:999px;padding:6px 12px;white-space:nowrap}
+@media(max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between}.nav a{padding:10px 8px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#kreu" aria-label="CodePath, kreu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22 L12 14 L26 14" stroke="#f2c200" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 22 L26 22" stroke="#2b6bdc" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="4" cy="22" r="3.5" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>CodePath</a>
+  <nav class="nav" aria-label="Kryesore"><a href="#kreu" data-r="kreu">Kreu</a><a href="#kurset" data-r="kurset">Kurset</a><a href="#teste" data-r="teste">Teste</a><a href="#progresi" data-r="progresi">Progresi</a></nav>
+  <span class="xp" id="xpChip">0 XP</span>
+</div></header>
+
+<style>
+.hero h1{max-width:18ch}.hero p.lead{font-size:18px;max-width:60ch;margin:0 0 20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.mapbox{margin-top:28px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(8px,2vw,20px)}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .lbl{font:600 12px Overpass,sans-serif;fill:var(--ink)}
+.mapbox .lname{font:800 13px Overpass,sans-serif}
+.mapbox a circle{transition:r .15s}.mapbox a:hover circle.st{r:10}
+.pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+@media(max-width:600px){.mapbox .lbl{display:none}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.track{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:8px solid var(--c)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--c,var(--ink));border-radius:5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.step{padding:18px;border-radius:16px;background:var(--card)}
+.step svg{display:block;margin-bottom:8px}
+.rec{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:20px;border-radius:18px;border:2px solid var(--ink)}
+</style>
+<main id="app" aria-live="polite"><section class="band"><div class="wrap"><h1>Mëso programim, stacion pas stacioni.</h1><p class="muted">Po ngarkohet platforma…</p></div></section></main>
+
+<style>
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:960px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.crumb{font-size:14px;margin-bottom:8px}.crumb a{text-decoration:none;color:var(--mute)}
+.tag{display:inline-block;font:600 13px Overpass,sans-serif;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--tc,#fff)}
+.theory p,.theory li{max-width:68ch}.theory pre,.out pre{background:#12151a;color:#e8eaee;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+.theory pre code,.out pre code{background:none;padding:0;color:inherit}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.task{background:var(--card);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.edbar{display:flex;justify-content:space-between;align-items:center;background:#1b1f26;color:#aeb6c2;padding:8px 14px;border-radius:12px 12px 0 0;font:600 13px "Overpass Mono",monospace}
+.ed{display:block;width:100%;min-height:260px;resize:vertical;background:#12151a;color:#e8eaee;border:0;border-radius:0 0 12px 12px;padding:14px 16px;font:15px/1.6 "Overpass Mono",monospace;tab-size:2;caret-color:var(--js)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tests{list-style:none;padding:0;margin:10px 0}.tests li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tests b.y{color:var(--ok)}.tests b.n{color:var(--bad)}
+.banner{padding:14px 16px;border-radius:12px;font-weight:600;margin:10px 0}.banner.ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}.banner.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}.banner.info{background:var(--card)}
+iframe.pv{width:100%;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Overpass,sans-serif;cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tutor-out{white-space:normal;line-height:1.6}.tutor-out pre{background:#12151a;color:#e8eaee;padding:12px;border-radius:10px;font-size:14px}
+.ask{display:flex;gap:8px;margin-top:10px}.ask input,.field input,.field select{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px Overpass,sans-serif;background:var(--bg);color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+</style>
+
+<style>
+.lrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--c);background:var(--bg);margin:auto}.dot.done{background:var(--c)}
+.quiz{max-width:760px}.opt{display:block;width:100%;text-align:left;min-height:52px;margin:8px 0;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Overpass,sans-serif;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.qprog{display:flex;gap:4px;margin:12px 0 20px}.qprog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.qprog i.f{background:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.stat{padding:18px;border-radius:16px;background:var(--card)}.stat b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.badge{text-align:center;padding:16px 10px;border-radius:16px;border:1px solid var(--line);font-size:14px}.badge .sign{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:800 20px Overpass;border:5px solid var(--c);color:var(--ink)}
+.badge.off{opacity:.38;filter:grayscale(1)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-weight:600;font-size:14px}
+.log{list-style:none;padding:0;margin:0}.log li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.log time{color:var(--mute);white-space:nowrap}
+footer{border-top:1px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+</style>
+<footer class="band"><div class="wrap"><div><b style="color:var(--ink)">CodePath</b> — platformë interaktive për të mësuar programimin.<br><span id="sync">Progresi ruhet në këtë shfletues.</span></div><div>JavaScript · Python · HTML &amp; CSS</div></div></footer>
+
+<script>
+{
+const T={
+  js:{name:'JavaScript',c:'var(--js)',hex:'#f2c200',tc:'#14161a',line:'Linja e verdhë',desc:'Gjuha e uebit: variabla, kushte, cikle, vargje dhe funksione. Kodi ekzekutohet direkt këtu.'},
+  py:{name:'Python',c:'var(--py)',hex:'#2b6bdc',tc:'#fff',line:'Linja blu',desc:'Sintaksë e pastër për fillestarët: lista, cikle dhe fjalorë, me Python të vërtetë në shfletues.'},
+  web:{name:'HTML & CSS',c:'var(--web)',hex:'#e4572e',tc:'#fff',line:'Linja portokalli',desc:'Ndërto faqe: struktura, lista, stile dhe formularë, me pamje të drejtpërdrejtë.'}
+};
+const L=[
+{id:'js-variablat',t:'js',s:'Variablat',title:'Variablat dhe tipet e të dhënave',min:8,
+ th:`<p>Një <b>variabël</b> është një emër që ruan një vlerë. Në JavaScript përdorim <code>let</code> për vlera që ndryshojnë dhe <code>const</code> për vlera që nuk ricaktohen.</p><p>Tipet kryesore janë: numra (<code>42</code>), tekst ose <i>string</i> (<code>"Tiranë"</code>), vlera logjike (<code>true</code>/<code>false</code>), si dhe <code>null</code> e <code>undefined</code>.</p><p>Një <b>funksion</b> merr hyrje (parametra) dhe me <code>return</code> kthen një rezultat.</p>`,
+ ex:`const emri = "Ana";\nlet mosha = 20;\nmosha = mosha + 1;\n\nfunction siperfaqja(a, b) {\n  return a * b;\n}\nconsole.log(emri, mosha, siperfaqja(3, 4)); // Ana 21 12`,
+ task:'Shkruaj funksionin <code>perimetri(a, b)</code> që kthen perimetrin e një drejtkëndëshi me brinjë <code>a</code> dhe <code>b</code>.',
+ st:`// Kthe perimetrin e drejtkëndëshit\nfunction perimetri(a, b) {\n  // shkruaj kodin këtu\n}\n\nconsole.log(perimetri(2, 3));`,
+ sol:`function perimetri(a, b) {\n  return 2 * (a + b);\n}`,
+ hint:'Perimetri është shuma e të katër brinjëve: dy herë a plus dy herë b. Mos harro fjalën return.',
+ tests:[{c:'perimetri(2, 3)',e:10},{c:'perimetri(5, 5)',e:20},{c:'perimetri(0, 7)',e:14}],
+ simple:'Mendo një variabël si një kuti me etiketë. Në kutinë "mosha" fut numrin 20. Funksioni është si një makinë: fut dy numra dhe ai të nxjerr një rezultat me return.',
+ deep:'const nuk e bën vlerën të pandryshueshme: një objekt i deklaruar me const mund të ndryshojë përmbajtjen, por emri nuk mund të lidhet me vlerë tjetër. let dhe const kanë fushëveprim blloku, ndryshe nga var që ka fushëveprim funksioni dhe "hoisting".',
+ ana:'Si raftet në kuzhinë me etiketa: "sheqer", "kripë". Emri mbetet, përmbajtja mund të ndryshojë (let) ose jo (const).'},
+{id:'js-kushtet',t:'js',s:'Kushtet',title:'Kushtet: if, else if, else',min:10,
+ th:`<p>Me <code>if</code> programi merr vendime. Kushti vlerësohet si <code>true</code> ose <code>false</code>. Mund të vargëzosh disa raste me <code>else if</code> dhe të mbyllësh me <code>else</code>.</p><p>Operatorët e krahasimit: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>===</code> (i barabartë në vlerë dhe tip), <code>!==</code>. Kombinoji me <code>&amp;&amp;</code> (dhe) dhe <code>||</code> (ose).</p><p>Kushtet kontrollohen nga lart poshtë: i pari që është i vërtetë fiton.</p>`,
+ ex:`function temperatura(t) {\n  if (t >= 30) return "Nxehtë";\n  else if (t >= 15) return "Mirë";\n  else return "Ftohtë";\n}\nconsole.log(temperatura(22)); // Mirë`,
+ task:'Shkruaj <code>nota(pike)</code>: kthen <code>"Shkëlqyeshëm"</code> për 90 e lart, <code>"Mirë"</code> për 70–89, <code>"Kalues"</code> për 50–69 dhe <code>"Mbetës"</code> nën 50.',
+ st:`function nota(pike) {\n  // përdor if / else if / else\n}\n\nconsole.log(nota(75));`,
+ sol:`function nota(pike) {\n  if (pike >= 90) return "Shkëlqyeshëm";\n  else if (pike >= 70) return "Mirë";\n  else if (pike >= 50) return "Kalues";\n  else return "Mbetës";\n}`,
+ hint:'Fillo nga kushti më i lartë (>= 90) dhe zbrit. Kështu nuk të duhet të shkruash kufirin e sipërm.',
+ tests:[{c:'nota(95)',e:'Shkëlqyeshëm'},{c:'nota(90)',e:'Shkëlqyeshëm'},{c:'nota(75)',e:'Mirë'},{c:'nota(50)',e:'Kalues'},{c:'nota(30)',e:'Mbetës'}],
+ simple:'if është si një pyetje: "A është pikët 90 ose më shumë?" Nëse po, kthe "Shkëlqyeshëm". Nëse jo, kalo te pyetja tjetër.',
+ deep:'Çdo vlerë në JS ka vlerë "truthy" ose "falsy" (0, "", null, undefined, NaN, false janë falsy). Pas një return funksioni del menjëherë, ndaj else pas return është opsional. Për shumë raste diskrete, switch ose një objekt-hartë janë alternativa.',
+ ana:'Si semafori: nëse është e kuqe ndalo, përndryshe nëse është e verdhë ngadalëso, përndryshe ec.'},
+{id:'js-ciklet',t:'js',s:'Ciklet',title:'Ciklet: for dhe while',min:10,
+ th:`<p>Një <b>cikël</b> përsërit kodin. Cikli <code>for</code> ka tri pjesë: fillimin (<code>let i = 0</code>), kushtin (<code>i &lt; 5</code>) dhe hapin (<code>i++</code>).</p><p><code>while</code> përsërit për sa kohë kushti është i vërtetë. Kujdes: nëse kushti nuk bëhet kurrë false, cikli nuk mbaron.</p><p>Shpesh përdorim një <b>akumulator</b>: një variabël që fillon nga 0 dhe rritet në çdo hap.</p>`,
+ ex:`let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total += i;      // 1, 3, 6, 10\n}\nconsole.log(total); // 10`,
+ task:'Shkruaj <code>shumaDeri(n)</code> që kthen shumën e numrave nga 1 deri te <code>n</code>. Për <code>n = 0</code> kthe 0.',
+ st:`function shumaDeri(n) {\n  let shuma = 0;\n  // përdor një cikël for\n  return shuma;\n}\n\nconsole.log(shumaDeri(5));`,
+ sol:`function shumaDeri(n) {\n  let shuma = 0;\n  for (let i = 1; i <= n; i++) shuma += i;\n  return shuma;\n}`,
+ hint:'Cikli fillon nga i = 1 dhe vazhdon për sa kohë i <= n. Në çdo hap shto i te shuma.',
+ tests:[{c:'shumaDeri(5)',e:15},{c:'shumaDeri(1)',e:1},{c:'shumaDeri(100)',e:5050},{c:'shumaDeri(0)',e:0}],
+ simple:'Cikli është si të numërosh shkallët: fillon nga 1, ngjitesh një nga një, dhe ndalon kur arrin majën.',
+ deep:'Shuma 1..n ka edhe formulë të mbyllur n(n+1)/2 — O(1) në vend të O(n). Për vargje, for...of dhe metodat si reduce janë më shprehëse se indeksimi manual.',
+ ana:'Si një xhiro në pistë: çdo xhiro shton një pikë në tabelë, derisa gjyqtari thotë "mjaft".'},
+{id:'js-vargjet',t:'js',s:'Vargjet',title:'Vargjet: filter dhe map',min:12,
+ th:`<p>Një <b>varg</b> (array) ruan një listë vlerash: <code>[3, 8, 1]</code>. Indeksi fillon nga 0 dhe <code>.length</code> jep numrin e elementeve.</p><p><code>filter</code> krijon varg të ri vetëm me elementet që plotësojnë kushtin. <code>map</code> krijon varg të ri duke transformuar çdo element.</p><p>Operatori <code>%</code> jep mbetjen e pjesëtimit: <code>n % 2 === 0</code> do të thotë që <code>n</code> është çift.</p>`,
+ ex:`const nota = [4, 9, 7, 10];\nconst kaluese = nota.filter(n => n >= 5);   // [9, 7, 10]\nconst dyfish = nota.map(n => n * 2);       // [8, 18, 14, 20]\nconsole.log(kaluese, dyfish);`,
+ task:'Shkruaj <code>vetemCift(arr)</code> që kthen një varg të ri vetëm me numrat çift.',
+ st:`function vetemCift(arr) {\n  // provo arr.filter(...)\n}\n\nconsole.log(vetemCift([1, 2, 3, 4]));`,
+ sol:`function vetemCift(arr) {\n  return arr.filter(n => n % 2 === 0);\n}`,
+ hint:'arr.filter(n => kushti). Kushti për çift: n % 2 === 0.',
+ tests:[{c:'vetemCift([1,2,3,4,5,6])',e:[2,4,6]},{c:'vetemCift([])',e:[]},{c:'vetemCift([7,9])',e:[]},{c:'vetemCift([-2,3,10])',e:[-2,10]}],
+ simple:'filter është si një sitë: hedh të gjithë numrat brenda dhe mbajnë vetëm ata që kalojnë provën.',
+ deep:'filter dhe map nuk e ndryshojnë vargun origjinal (janë "të pastra"), gjë që i bën të sigurta për t\'u zinxhiruar: arr.filter(...).map(...). Kujdes: -3 % 2 jep -1 në JS, prandaj krahaso me === 0, jo me === 1 për tekët.',
+ ana:'Si të zgjedhësh mollët e pjekura nga një shportë: shporta e vjetër mbetet, ti mbush një të re.'},
+{id:'js-objektet',t:'js',s:'Objektet',title:'Objektet dhe template strings',min:10,
+ th:`<p>Një <b>objekt</b> grupon të dhëna me emra: <code>{ emri: "Ana", mosha: 21 }</code>. Vetitë lexohen me pikë: <code>p.emri</code>.</p><p>Për të ndërtuar tekst përdor <b>template strings</b> me thonjëza të pjerrëta dhe <code>\${...}</code> për të futur vlera.</p>`,
+ ex:"const libri = { titulli: \"Kodi\", faqe: 240 };\nconst teksti = `${libri.titulli} ka ${libri.faqe} faqe`;\nconsole.log(teksti); // Kodi ka 240 faqe",
+ task:'Shkruaj <code>pershkruaj(p)</code> që merr një objekt me <code>emri</code> dhe <code>mosha</code> dhe kthen p.sh. <code>"Ana është 21 vjeç"</code>.',
+ st:"function pershkruaj(p) {\n  // kthe një template string\n}\n\nconsole.log(pershkruaj({ emri: \"Ana\", mosha: 21 }));",
+ sol:"function pershkruaj(p) {\n  return `${p.emri} është ${p.mosha} vjeç`;\n}",
+ hint:'Përdor thonjëzat e pjerrëta ` ` dhe brenda tyre ${p.emri} dhe ${p.mosha}. Kujdes me hapësirat.',
+ tests:[{c:'pershkruaj({emri:"Ana",mosha:21})',e:'Ana është 21 vjeç'},{c:'pershkruaj({emri:"Besi",mosha:8})',e:'Besi është 8 vjeç'}],
+ simple:'Objekti është si një kartë identiteti: ka fusha me emra (emri, mosha) dhe secila ka vlerën e vet.',
+ deep:'Vetitë mund të lexohen edhe me kllapa: p["emri"], e dobishme kur emri i vetisë është në variabël. Destrukturimi const { emri, mosha } = p e bën kodin më të lexueshëm.',
+ ana:'Si një skedë kontakti në telefon: emri, numri, email — secila fushë me etiketë.'},
+{id:'js-funksionet',t:'js',s:'Funksionet',title:'Funksionet dhe teksti',min:12,
+ th:`<p>Funksionet mund të punojnë me tekst karakter pas karakteri. <code>toLowerCase()</code> e kthen tekstin me shkronja të vogla, <code>for (const ch of tekst)</code> kalon nëpër çdo shkronjë.</p><p><code>"aeiou".includes(ch)</code> kontrollon nëse një karakter gjendet në një tekst tjetër.</p><p>Në shqip zanoret janë <b>a, e, ë, i, o, u, y</b>.</p>`,
+ ex:`function numeroShkronjen(tekst, s) {\n  let n = 0;\n  for (const ch of tekst.toLowerCase()) {\n    if (ch === s) n++;\n  }\n  return n;\n}\nconsole.log(numeroShkronjen("Banana", "a")); // 3`,
+ task:'Shkruaj <code>numeroZanoret(s)</code> që numëron zanoret shqipe (a, e, ë, i, o, u, y), pa marrë parasysh shkronjat e mëdha.',
+ st:`function numeroZanoret(s) {\n  const zanoret = "aeëiouy";\n  // numëro këtu\n}\n\nconsole.log(numeroZanoret("Përshëndetje"));`,
+ sol:`function numeroZanoret(s) {\n  const zanoret = "aeëiouy";\n  let n = 0;\n  for (const ch of s.toLowerCase()) {\n    if (zanoret.includes(ch)) n++;\n  }\n  return n;\n}`,
+ hint:'Kthe s në shkronja të vogla, kalo çdo karakter me for...of dhe rrit numëruesin kur zanoret.includes(ch).',
+ tests:[{c:'numeroZanoret("Përshëndetje")',e:4},{c:'numeroZanoret("programim")',e:3},{c:'numeroZanoret("ARI")',e:2},{c:'numeroZanoret("xyz")',e:1},{c:'numeroZanoret("")',e:0}],
+ simple:'Lexo fjalën shkronjë pas shkronje dhe ço një gisht lart sa herë shikon një zanore.',
+ deep:'Një zgjidhje funksionale: [...s.toLowerCase()].filter(ch => zanoret.includes(ch)).length. Për tekste të mëdha, një Set i zanoreve jep kërkim O(1).',
+ ana:'Si një arkëtar që skanon artikujt një nga një dhe numëron vetëm frutat.'},
+{id:'py-bazat',t:'py',s:'Bazat',title:'Python: print, variabla dhe f-strings',min:8,
+ th:`<p>Në Python nuk deklarohet tipi: <code>emri = "Ana"</code>. Funksionet krijohen me <code>def</code> dhe blloku përcaktohet nga <b>dhëmbëzimi</b> (4 hapësira).</p><p><b>f-strings</b> fusin vlera në tekst: <code>f"Mirëdita, {emri}"</code>. <code>print()</code> shfaq rezultatin.</p>`,
+ ex:`emri = "Ana"\nmosha = 21\n\ndef prezanto(e, m):\n    return f"{e} ka {m} vjeç"\n\nprint(prezanto(emri, mosha))  # Ana ka 21 vjeç`,
+ task:'Shkruaj <code>pershendet(emri)</code> që kthen <code>"Përshëndetje, Ana!"</code> për emrin <code>"Ana"</code>.',
+ st:`def pershendet(emri):\n    # kthe një f-string\n    pass\n\nprint(pershendet("Ana"))`,
+ sol:`def pershendet(emri):\n    return f"Përshëndetje, {emri}!"`,
+ hint:'Zëvendëso pass me return f"Përshëndetje, {emri}!" — me presje dhe pikëçuditje.',
+ tests:[{c:'pershendet("Ana")',e:'"Përshëndetje, Ana!"'},{c:'pershendet("Dritan")',e:'"Përshëndetje, Dritan!"'}],
+ simple:'def do të thotë "përkufizo". Gjithçka e dhëmbëzuar poshtë tij i përket funksionit.',
+ deep:'f-strings vlerësojnë shprehje brenda kllapave: f"{x*2:.2f}" formaton me dy shifra dhjetore. Funksioni pa return kthen None.',
+ ana:'Si një kartolinë me vend bosh për emrin: f-string plotëson vendin bosh automatikisht.'},
+{id:'py-listat',t:'py',s:'Listat',title:'Python: listat',min:10,
+ th:`<p>Lista ruan disa vlera: <code>nota = [7, 9, 10]</code>. Indeksi fillon nga 0; <code>nota[-1]</code> jep të fundit.</p><p>Funksione të dobishme: <code>len()</code>, <code>max()</code>, <code>min()</code>, <code>sum()</code>, <code>sorted()</code>. Një listë bosh vlerësohet si <code>False</code> në një <code>if</code>.</p>`,
+ ex:`nota = [7, 9, 10]\nnota.append(8)\nprint(len(nota), sum(nota) / len(nota))  # 4 8.5\nif not []:\n    print("Lista është bosh")`,
+ task:'Shkruaj <code>me_te_madhin(lst)</code> që kthen numrin më të madh të listës, ose <code>None</code> nëse lista është bosh.',
+ st:`def me_te_madhin(lst):\n    # kujdes me listën bosh\n    pass\n\nprint(me_te_madhin([3, 9, 2]))`,
+ sol:`def me_te_madhin(lst):\n    if not lst:\n        return None\n    return max(lst)`,
+ hint:'Kontrollo së pari "if not lst: return None", pastaj përdor max(lst).',
+ tests:[{c:'me_te_madhin([3, 9, 2])',e:'9'},{c:'me_te_madhin([-5, -1])',e:'-1'},{c:'me_te_madhin([])',e:'None'}],
+ simple:'Lista është si një tren me vagonë të numëruar nga 0. max() kalon nëpër të gjithë vagonët dhe gjen më të rëndin.',
+ deep:'max([]) hedh ValueError, ndaj rasti bosh trajtohet veçmas ose me max(lst, default=None). Listat janë të ndryshueshme (mutable); tuple janë alternativa e pandryshueshme.',
+ ana:'Si një listë blerjesh: mund të shtosh, heqësh dhe numërosh artikujt.'},
+{id:'py-ciklet',t:'py',s:'Ciklet',title:'Python: ciklet for dhe range',min:10,
+ th:`<p><code>for i in range(1, 5):</code> kalon 1, 2, 3, 4 — fundi nuk përfshihet. Me <code>for x in lista:</code> kalon direkt nëpër elemente.</p><p>Faktoriali i n-së (<code>n!</code>) është prodhimi 1 × 2 × … × n, dhe <code>0! = 1</code>.</p>`,
+ ex:`total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)  # 10`,
+ task:'Shkruaj <code>faktoriali(n)</code> që kthen n! me një cikël. Për <code>n = 0</code> kthe 1.',
+ st:`def faktoriali(n):\n    rezultati = 1\n    # cikli këtu\n    return rezultati\n\nprint(faktoriali(5))`,
+ sol:`def faktoriali(n):\n    rezultati = 1\n    for i in range(2, n + 1):\n        rezultati *= i\n    return rezultati`,
+ hint:'range(1, n + 1) jep 1..n. Shumëzo rezultatin me i në çdo hap: rezultati *= i.',
+ tests:[{c:'faktoriali(5)',e:'120'},{c:'faktoriali(0)',e:'1'},{c:'faktoriali(1)',e:'1'},{c:'faktoriali(6)',e:'720'}],
+ simple:'range(1, 6) është si të numërosh me gishta nga 1 te 5. Në çdo numër, shumëzo atë që ke deri tani.',
+ deep:'Python ka numra të plotë pa kufi, ndaj faktoriali(100) funksionon. math.factorial e bën në C dhe është më i shpejtë; versioni rekursiv kufizohet nga thellësia e rekursionit (~1000).',
+ ana:'Si të ngjitësh tulla: çdo rresht i ri shumëzon lartësinë e murit.'},
+{id:'py-fjalor',t:'py',s:'Fjalorët',title:'Python: fjalorët (dict)',min:12,
+ th:`<p>Fjalori ruan çifte <b>çelës → vlerë</b>: <code>{"mollë": 2}</code>. Lexim: <code>d["mollë"]</code>; me <code>d.get(k, 0)</code> merr 0 nëse çelësi mungon.</p><p><code>tekst.split()</code> e ndan tekstin në fjalë sipas hapësirave.</p>`,
+ ex:`ngjyrat = {}\nfor n in ["kuq", "blu", "kuq"]:\n    ngjyrat[n] = ngjyrat.get(n, 0) + 1\nprint(ngjyrat)  # {'kuq': 2, 'blu': 1}`,
+ task:'Shkruaj <code>numero_fjalet(tekst)</code> që kthen një fjalor me sa herë shfaqet çdo fjalë.',
+ st:`def numero_fjalet(tekst):\n    numri = {}\n    # përdor tekst.split()\n    return numri\n\nprint(numero_fjalet("mollë dardhë mollë"))`,
+ sol:`def numero_fjalet(tekst):\n    numri = {}\n    for f in tekst.split():\n        numri[f] = numri.get(f, 0) + 1\n    return numri`,
+ hint:'Për çdo fjalë f te tekst.split(): numri[f] = numri.get(f, 0) + 1.',
+ tests:[{c:'numero_fjalet("mollë dardhë mollë")',e:'{"mollë": 2, "dardhë": 1}'},{c:'numero_fjalet("")',e:'{}'},{c:'numero_fjalet("a a a")',e:'{"a": 3}'}],
+ simple:'Fjalori është si një fjalor i vërtetë: kërkon fjalën (çelësin) dhe gjen shpjegimin (vlerën).',
+ deep:'collections.Counter(tekst.split()) e bën këtë në një rresht. Fjalorët ruajnë rendin e futjes (që nga Python 3.7) dhe kërkimi është mesatarisht O(1) falë tabelës hash.',
+ ana:'Si një tabelë votimi: çdo emër merr një vijë sa herë përmendet.'},
+{id:'html-struktura',t:'web',s:'Struktura',title:'HTML: struktura e faqes',min:8,
+ th:`<p>HTML përshkruan <b>strukturën</b> e faqes me etiketa (tags). <code>&lt;h1&gt;</code> është titulli kryesor, <code>&lt;p&gt;</code> një paragraf.</p><p>Shumica e etiketave hapen dhe mbyllen: <code>&lt;p&gt;Tekst&lt;/p&gt;</code>. Rendi ka rëndësi: titulli zakonisht vjen i pari.</p>`,
+ ex:`<h1>Kafeneja ime</h1>\n<p>Kafe e freskët çdo mëngjes.</p>`,
+ task:'Krijo një titull <code>&lt;h1&gt;</code> me tekst dhe poshtë tij të paktën një paragraf <code>&lt;p&gt;</code>.',
+ st:`<!-- Shkruaj HTML këtu -->\n`,
+ sol:`<h1>Faqja ime e parë</h1>\n<p>Po mësoj HTML me CodePath.</p>`,
+ hint:'Shkruaj <h1>Titulli</h1> dhe në rreshtin tjetër <p>Teksti</p>.',
+ tests:[{l:'Ka një <h1> me tekst',f:d=>{const h=d.querySelector('h1');return h&&h.textContent.trim().length>0}},{l:'Ka të paktën një <p> me tekst',f:d=>[...d.querySelectorAll('p')].some(p=>p.textContent.trim())},{l:'<h1> vjen para paragrafit',f:d=>{const h=d.querySelector('h1'),p=d.querySelector('p');return h&&p&&(h.compareDocumentPosition(p)&4)}}],
+ simple:'Etiketat janë si kutitë me emra: <h1> thotë "ky është titull i madh", <p> thotë "ky është paragraf".',
+ deep:'Ka vetëm një <h1> për faqe sipas praktikës së mirë: ndihmon lexuesit e ekranit dhe SEO. Etiketat semantike (header, main, article) i japin kuptim strukturës.',
+ ana:'Si kapitujt e një libri: titulli i kapitullit, pastaj teksti.'},
+{id:'html-lista',t:'web',s:'Listat',title:'HTML: listat',min:8,
+ th:`<p><code>&lt;ul&gt;</code> krijon listë me pika, <code>&lt;ol&gt;</code> listë me numra. Çdo element shkon në <code>&lt;li&gt;</code>.</p>`,
+ ex:`<ol>\n  <li>Ngrihu</li>\n  <li>Bëj kafe</li>\n</ol>`,
+ task:'Krijo një listë me pika <code>&lt;ul&gt;</code> me të paktën 3 elemente <code>&lt;li&gt;</code>, secili me tekst.',
+ st:`<h2>Gjuhët që dua të mësoj</h2>\n`,
+ sol:`<h2>Gjuhët që dua të mësoj</h2>\n<ul>\n  <li>JavaScript</li>\n  <li>Python</li>\n  <li>HTML</li>\n</ul>`,
+ hint:'Hap <ul>, vendos tre rreshta <li>…</li> dhe mbyll me </ul>.',
+ tests:[{l:'Ka një <ul>',f:d=>!!d.querySelector('ul')},{l:'<ul> ka të paktën 3 <li>',f:d=>{const u=d.querySelector('ul');return u&&u.querySelectorAll('li').length>=3}},{l:'Çdo <li> ka tekst',f:d=>{const li=d.querySelectorAll('ul li');return li.length>0&&[...li].every(x=>x.textContent.trim())}}],
+ simple:'<ul> është fleta e listës, çdo <li> është një rresht i saj.',
+ deep:'Listat mund të futen brenda njëra-tjetrës (një <ul> brenda një <li>) për menu me nënnivele. Menutë e navigimit shpesh janë <ul> me stil.',
+ ana:'Si një listë pazari: fleta (<ul>) dhe çdo artikull (<li>).'},
+{id:'css-ngjyrat',t:'web',s:'CSS',title:'CSS: ngjyra, hapësirë dhe kënde',min:10,
+ th:`<p>CSS i jep pamje HTML-së. Një rregull ka <b>zgjedhës</b> dhe <b>veti</b>: <code>.karte { background: #fff3c4; }</code>. Pika përpara emrit zgjedh një <b>klasë</b>.</p><p><code>padding</code> shton hapësirë brenda, <code>border-radius</code> rrumbullakos këndet, <code>color</code> ndryshon ngjyrën e tekstit.</p>`,
+ ex:`<style>\n  .shenim { background: #e8f0ff; padding: 16px; border-radius: 12px; }\n</style>\n<div class="shenim">Mos harro testin të hënën!</div>`,
+ task:'Stilizo <code>.karte</code>: jepi ngjyrë sfondi, <code>padding</code> të paktën 12px dhe kënde të rrumbullakosura.',
+ st:`<style>\n  .karte {\n    /* shkruaj vetitë këtu */\n  }\n</style>\n<div class="karte">\n  <h3>Python</h3>\n  <p>Gjuhë e thjeshtë dhe e fuqishme.</p>\n</div>`,
+ sol:`<style>\n  .karte {\n    background: #e8f0ff;\n    padding: 16px;\n    border-radius: 12px;\n  }\n</style>\n<div class="karte">\n  <h3>Python</h3>\n  <p>Gjuhë e thjeshtë dhe e fuqishme.</p>\n</div>`,
+ hint:'Brenda .karte { } shkruaj: background: #e8f0ff; padding: 16px; border-radius: 12px;',
+ tests:[{l:'.karte ka ngjyrë sfondi',f:(d,w)=>{const k=d.querySelector('.karte');if(!k)return false;const b=w.getComputedStyle(k).backgroundColor;return b&&b!=='rgba(0, 0, 0, 0)'&&b!=='transparent'}},{l:'padding të paktën 12px',f:(d,w)=>{const k=d.querySelector('.karte');return k&&parseFloat(w.getComputedStyle(k).paddingTop)>=12}},{l:'kënde të rrumbullakosura',f:(d,w)=>{const k=d.querySelector('.karte');return k&&parseFloat(w.getComputedStyle(k).borderTopLeftRadius)>0}}],
+ simple:'CSS është si rrobat e faqes: HTML është trupi, CSS zgjedh ngjyrat dhe formën.',
+ deep:'Modeli i kutisë: content + padding + border + margin. Me box-sizing: border-box, padding-u përfshihet në gjerësi. Specifiteti përcakton cili rregull fiton: id > klasë > tag.',
+ ana:'Si dekorimi i një dhome: muret (HTML) janë aty, ti zgjedh bojën, tapetin dhe hapësirën.'},
+{id:'html-formulari',t:'web',s:'Formularët',title:'HTML: formularët',min:12,
+ th:`<p>Formularët mbledhin të dhëna. <code>&lt;form&gt;</code> përmban fusha <code>&lt;input&gt;</code> dhe një <code>&lt;button&gt;</code>.</p><p><code>type="email"</code> kontrollon formatin e email-it, <code>required</code> e bën fushën të detyrueshme, dhe <code>&lt;label for="..."&gt;</code> lidh tekstin me fushën për aksesueshmëri.</p>`,
+ ex:`<form>\n  <label for="emri">Emri</label>\n  <input id="emri" type="text" required>\n  <button>Dërgo</button>\n</form>`,
+ task:'Krijo një formular me një <code>&lt;label&gt;</code>, një fushë <code>type="email"</code> që është <code>required</code> dhe një buton.',
+ st:`<h2>Regjistrohu për buletinin</h2>\n`,
+ sol:`<h2>Regjistrohu për buletinin</h2>\n<form>\n  <label for="email">Email</label>\n  <input id="email" type="email" required>\n  <button>Regjistrohu</button>\n</form>`,
+ hint:'<form> … <label for="email">Email</label> <input id="email" type="email" required> <button>Dërgo</button> … </form>',
+ tests:[{l:'Ka një <form>',f:d=>!!d.querySelector('form')},{l:'Ka input type="email"',f:d=>!!d.querySelector('form input[type=email]')},{l:'Fusha email është required',f:d=>{const i=d.querySelector('input[type=email]');return i&&i.required}},{l:'Ka <label> dhe <button>',f:d=>!!d.querySelector('form label')&&!!d.querySelector('form button')}],
+ simple:'Formulari është si një fletë aplikimi: ka kuti për të shkruar dhe një buton "Dërgo" në fund.',
+ deep:'Validimi në shfletues (required, type, pattern) përmirëson përvojën, por serveri duhet të validojë gjithmonë sërish. autocomplete="email" ndihmon plotësimin automatik.',
+ ana:'Si sporteli i postës: plotëson formularin, punonjësi kontrollon fushat para se ta pranojë.'}
+];
+const Q={
+ js:[{q:'Cila fjalë kyçe krijon një variabël që nuk mund të ricaktohet?',o:['var','let','const','static'],a:2,w:'const lidh emrin me një vlerë një herë të vetme.'},
+  {q:'Çfarë kthen typeof []?',o:['"array"','"object"','"list"','"undefined"'],a:1,w:'Vargjet janë objekte në JS; përdor Array.isArray() për t\'i dalluar.'},
+  {q:'Cili është rezultati i "5" + 2?',o:['7','"52"','NaN','Gabim'],a:1,w:'Kur njëra anë është tekst, + bashkon tekste.'},
+  {q:'Cila metodë kthen varg të ri vetëm me elementet që plotësojnë kushtin?',o:['map','forEach','filter','reduce'],a:2,w:'filter mban elementet për të cilët funksioni kthen true.'},
+  {q:'Sa herë ekzekutohet for (let i = 0; i < 3; i++)?',o:['2','3','4','Pafundësisht'],a:1,w:'i merr vlerat 0, 1 dhe 2.'},
+  {q:'Çfarë krahason ===?',o:['Vetëm vlerën','Vlerën dhe tipin','Gjatësinë','Vetëm tipin'],a:1,w:'=== nuk bën konvertim tipi: "5" === 5 është false.'}],
+ py:[{q:'Si shfaqet tekst në Python?',o:['echo','console.log()','print()','printf'],a:2,w:'print() shkruan në dalje.'},
+  {q:'Cili është indeksi i elementit të parë në listë?',o:['0','1','-1','Varet'],a:0,w:'Indeksimi fillon nga 0; -1 është i fundit.'},
+  {q:'Çfarë kthen len("kod")?',o:['2','3','4','Gabim'],a:1,w:'"kod" ka tre karaktere.'},
+  {q:'Cila strukturë ruan çifte çelës–vlerë?',o:['list','tuple','dict','set'],a:2,w:'dict, p.sh. {"emri": "Ana"}.'},
+  {q:'Cilat vlera jep range(3)?',o:['1, 2, 3','0, 1, 2','0, 1, 2, 3','Vetëm 3'],a:1,w:'range fillon nga 0 dhe nuk e përfshin fundin.'},
+  {q:'Si përcakton Python blloqet e kodit?',o:['Me kllapa {}','Me dhëmbëzim','Me fjalën end','Me pikëpresje'],a:1,w:'Dhëmbëzimi (zakonisht 4 hapësira) është pjesë e sintaksës.'}],
+ web:[{q:'Cila etiketë krijon titullin kryesor të faqes?',o:['<p>','<h1>','<title>','<head>'],a:1,w:'<h1> është titulli i dukshëm; <title> shfaqet në skedën e shfletuesit.'},
+  {q:'Cili atribut i jep adresën një lidhjeje <a>?',o:['src','href','link','url'],a:1,w:'href = hypertext reference.'},
+  {q:'Çfarë zgjedh .karte në CSS?',o:['Elementin me id karte','Elementet me klasën karte','Etiketën <karte>','Të gjitha elementet'],a:1,w:'Pika zgjedh klasë, # zgjedh id.'},
+  {q:'Cila veti ndryshon ngjyrën e tekstit?',o:['background','font-color','color','text-color'],a:2,w:'color vendos ngjyrën e tekstit.'},
+  {q:'Çfarë krijon <ul>?',o:['Listë me numra','Listë me pika','Tabelë','Lidhje'],a:1,w:'ul = unordered list; ol jep numra.'},
+  {q:'Cila fushë pranon vetëm adresa email?',o:['type="text"','type="mail"','type="email"','type="address"'],a:2,w:'type="email" validon formatin automatikisht.'}]
+};
+const BADGES=[
+ {k:'first',n:'Hapi i parë',d:'Përfundo një mësim',s:'1',c:'var(--ink)',f:s=>Object.keys(s.done).length>=1},
+ {k:'js',n:'Linja e verdhë',d:'Të gjitha mësimet JS',s:'JS',c:'var(--js)',f:s=>L.filter(l=>l.t==='js').every(l=>s.done[l.id])},
+ {k:'py',n:'Linja blu',d:'Të gjitha mësimet Python',s:'Py',c:'var(--py)',f:s=>L.filter(l=>l.t==='py').every(l=>s.done[l.id])},
+ {k:'web',n:'Linja portokalli',d:'Të gjitha mësimet Web',s:'</>',c:'var(--web)',f:s=>L.filter(l=>l.t==='web').every(l=>s.done[l.id])},
+ {k:'quiz',n:'Testues i saktë',d:'100% në një test',s:'✓',c:'var(--ok)',f:s=>Object.values(s.quiz).some(v=>v>=100)},
+ {k:'streak',n:'Seri 3 ditë',d:'Mëso 3 ditë rresht',s:'3',c:'var(--web)',f:s=>streak(s)>=3},
+ {k:'xp',n:'500 XP',d:'Mblidh 500 pikë',s:'XP',c:'var(--js)',f:s=>s.xp>=500}
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const KEY='codepath-v1';
+const blank=()=>({done:{},xp:0,quiz:{},days:[],code:{},log:[],fails:{},prof:{name:'',lvl:'fillestar',style:'shembuj',goal:'Të ndërtoj faqen time të parë'}});
+let S=blank();
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(blank(),r,{prof:Object.assign(blank().prof,r.prof||{})})}catch(e){}
+let dbRef=null,dbBusy=false,dbAgain=false,saveT=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,900);$('#xpChip').textContent=S.xp+' XP · Niveli '+lvl()}
+async function pushDb(){if(!dbRef)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){if(e&&e.code==='invalid_argument'){dbRef=null;setSync('Progresi ruhet në këtë shfletues.')}}dbBusy=false;if(dbAgain){dbAgain=false;pushDb()}}
+function setSync(t){$('#sync').textContent=t}
+function merge(a,b){const m=blank();m.done=Object.assign({},a.done,b.done);m.xp=Math.max(a.xp||0,b.xp||0);m.quiz=Object.assign({},a.quiz);for(const k in b.quiz)m.quiz[k]=Math.max(m.quiz[k]||0,b.quiz[k]);m.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort();m.code=Object.assign({},a.code,b.code);m.log=[...(a.log||[]),...(b.log||[])].sort((x,y)=>y.t-x.t).filter((x,i,arr)=>i===0||x.t!==arr[i-1].t).slice(0,40);m.fails=Object.assign({},a.fails,b.fails);m.prof=Object.assign(m.prof,a.prof||{},b.prof&&b.prof.name?b.prof:{});return m}
+const lvl=()=>Math.floor(S.xp/200)+1;
+function streak(s){const set=new Set(s.days);let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
+function act(what,xp){if(!S.days.includes(today()))S.days.push(today());S.xp+=xp;S.log.unshift({t:Date.now(),w:what,x:xp});S.log=S.log.slice(0,40);save()}
+const nextL=t=>L.find(l=>(!t||l.t===t)&&!S.done[l.id]);
+const pct=t=>{const ls=L.filter(l=>l.t===t);return Math.round(ls.filter(l=>S.done[l.id]).length/ls.length*100)};
+
+/* ---------- MAP ---------- */
+function mapSVG(){
+ const lines=[{t:'js',d:'M70 190 L130 130 L590 130',y:130,xs:[175,255,335,415,495,575],ly:-16},{t:'py',d:'M70 190 L590 190',y:190,xs:[200,325,450,575],ly:28},{t:'web',d:'M70 190 L130 250 L590 250',y:250,xs:[200,325,450,575],ly:28}];
+ const nx=nextL();let s=`<svg viewBox="0 0 640 300" role="img" aria-label="Harta e rrugës së mësimit"><title>Harta e mësimeve: çdo linjë është një gjuhë, çdo stacion një mësim</title>`;
+ for(const ln of lines){s+=`<path d="${ln.d}" stroke="${T[ln.t].hex}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+ for(const ln of lines){const ls=L.filter(l=>l.t===ln.t);ls.forEach((l,i)=>{const x=ln.xs[i],done=S.done[l.id],cur=nx&&nx.id===l.id;s+=`<a href="#${l.id}" aria-label="${esc(l.title)}${done?' (përfunduar)':''}">${cur?`<circle class="pulse" cx="${x}" cy="${ln.y}" r="9" fill="none" stroke="${T[ln.t].hex}" stroke-width="3"/>`:''}<circle class="st" cx="${x}" cy="${ln.y}" r="8" fill="${done?T[ln.t].hex:'#fff'}" stroke="${done?'#14161a':T[ln.t].hex}" stroke-width="${done?3:4}"/><text class="lbl" x="${x}" y="${ln.y+ln.ly}" text-anchor="middle">${esc(l.s)}</text></a>`})}
+ s+=`<circle cx="70" cy="190" r="16" fill="#fff" stroke="#14161a" stroke-width="5"/><text class="lbl" x="70" y="232" text-anchor="middle" style="font-weight:800">Nisja</text>`;
+ s+=`<text class="lname" x="606" y="134" fill="${T.js.hex}" style="fill:var(--ink)">JS</text><text class="lname" x="606" y="194" style="fill:var(--ink)">Py</text><text class="lname" x="606" y="254" style="fill:var(--ink)">Web</text></svg>`;
+ return s}
+
+/* ---------- VIEWS ---------- */
+function home(){
+ const nx=nextL(),done=Object.keys(S.done).length,hi=S.prof.name?`, ${esc(S.prof.name)}`:'';
+ return `<section class="band hero"><div class="wrap">
+ <h1>Mëso programim, stacion pas stacioni${hi}.</h1>
+ <p class="lead">Lexo një mësim të shkurtër, shkruaj kod në editor, kalo testet automatike dhe merr shpjegime sipas nivelit tënd. ${done} nga ${L.length} stacione të përfunduara.</p>
+ <div class="acts">${nx?`<a class="btn" href="#${nx.id}">${done?'Vazhdo':'Fillo'}: ${esc(nx.title)}</a>`:`<a class="btn" href="#teste">Të gjitha mësimet u kryen — provo testet</a>`}<a class="btn ghost" href="#teste">Bëj një test</a></div>
+ <div class="mapbox">${mapSVG()}<div class="legend"><span style="--c:var(--js)">JavaScript</span><span style="--c:var(--py)">Python</span><span style="--c:var(--web)">HTML &amp; CSS</span><span class="muted">Kliko një stacion për të hapur mësimin</span></div></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Tri linja, një destinacion</h2><div class="grid3">${Object.keys(T).map(k=>{const n=nextL(k),p=pct(k);return `<div class="track" style="--c:${T[k].c}"><span class="tag" style="--c:${T[k].c};--tc:${T[k].tc}">${T[k].line}</span><h3>${T[k].name}</h3><p class="muted" style="margin:0">${T[k].desc}</p><div class="meter" style="--c:${T[k].c}"><i style="width:${p}%"></i></div><span class="small">${p}% e përfunduar · ${L.filter(l=>l.t===k).length} mësime</span><a class="btn ghost" href="#${n?n.id:L.find(l=>l.t===k).id}">${n?(p?'Vazhdo':'Fillo linjën'):'Rishiko'}</a></div>`}).join('')}</div></div></section>
+ <section class="band" style="background:var(--card)"><div class="wrap"><h2>Si mëson në CodePath</h2><div class="steps">
+ ${[['Lexo','Teori e shkurtër me shembuj kodi të gatshëm.','M4 6h16M4 12h16M4 18h10'],['Shkruaj','Editor i integruar: JavaScript, Python dhe HTML ekzekutohen këtu.','M8 7l-5 5 5 5M16 7l5 5-5 5'],['Testo','Teste automatike të tregojnë çfarë kalon dhe çfarë jo.','M4 12l5 5L20 6'],['Kupto','Tutori shpjegon sipas nivelit dhe stilit tënd të të mësuarit.','M12 3a7 7 0 0 1 4 12.7V19H8v-3.3A7 7 0 0 1 12 3zM9 22h6']].map(x=>`<div class="step" style="background:var(--bg)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${x[2]}"/></svg><h3>${x[0]}</h3><p class="muted" style="margin:0">${x[1]}</p></div>`).join('')}
+ </div></div></section>
+ <section class="band"><div class="wrap"><h2>Rekomanduar për ty</h2>${recs()}</div></section>`}
+function recs(){
+ const out=[];const nx=nextL();
+ if(nx)out.push(`<div class="rec"><div><b>Mësimi i radhës:</b> ${esc(nx.title)}<br><span class="muted small">${T[nx.t].name} · rreth ${nx.min} minuta · +50 XP</span></div><a class="btn" href="#${nx.id}">Hape</a></div>`);
+ const weak=Object.keys(Q).filter(k=>S.quiz[k]!==undefined&&S.quiz[k]<70);const untested=Object.keys(Q).filter(k=>S.quiz[k]===undefined&&pct(k)>=50);
+ if(weak.length)out.push(`<div class="rec" style="margin-top:12px"><div><b>Përsërit ${T[weak[0]].name}.</b> Rezultati yt më i mirë në test është ${S.quiz[weak[0]]}%. Rilexo mësimet dhe provo sërish.</div><a class="btn ghost" href="#teste">Testo sërish</a></div>`);
+ else if(untested.length)out.push(`<div class="rec" style="margin-top:12px"><div><b>Je gati për testin e ${T[untested[0]].name}.</b> Ke përfunduar mbi gjysmën e linjës.</div><a class="btn ghost" href="#teste">Fillo testin</a></div>`);
+ if(!out.length)out.push('<p>Ke përfunduar gjithçka. Provo testin e përzier për të mbajtur njohuritë të freskëta.</p>');
+ return out.join('')}
+
+function courses(){return `<section class="band"><div class="wrap"><h1>Kurset</h1><p class="muted">${L.length} mësime në tri linja. Çdo mësim ka teori, shembull, ushtrim me teste dhe tutor.</p><div class="grid3" style="margin-top:20px">${Object.keys(T).map(k=>`<div class="track" style="--c:${T[k].c}"><h2 style="margin:0">${T[k].name}</h2><div class="meter" style="--c:${T[k].c}"><i style="width:${pct(k)}%"></i></div>${L.filter(l=>l.t===k).map(l=>`<a class="lrow" href="#${l.id}"><span class="dot ${S.done[l.id]?'done':''}" style="--c:${T[k].c}"></span><span><b>${esc(l.title)}</b><br><span class="muted small">${l.min} min${S.done[l.id]?' · përfunduar':''}</span></span><span aria-hidden="true">›</span></a>`).join('')}</div>`).join('')}</div></div></section>`}
+
+let cur=null,runner=null;
+function lesson(l){
+ const k=l.t,i=L.filter(x=>x.t===k).indexOf(l),ls=L.filter(x=>x.t===k),prev=ls[i-1],next=ls[i+1];
+ const lang=k==='js'?'JavaScript':k==='py'?'Python':'HTML';
+ return `<section class="band"><div class="wrap" style="--c:${T[k].c}">
+ <div class="crumb"><a href="#kurset">Kurset</a> › ${T[k].name} › Mësimi ${i+1} nga ${ls.length}</div>
+ <h1>${esc(l.title)}</h1><p><span class="tag" style="--c:${T[k].c};--tc:${T[k].tc}">${T[k].name}</span> <span class="muted small">rreth ${l.min} minuta · +50 XP${S.done[l.id]?' · përfunduar ✓':''}</span></p>
+ <div class="lesson"><div>
+  <div class="theory">${l.th}<h3>Shembull</h3><pre><code>${esc(l.ex)}</code></pre></div>
+  <div class="panel" id="pers"><h3>Shpjegim i personalizuar</h3><p class="small muted" style="margin-top:0">Zgjidh nivelin dhe mënyrën si mëson më mirë.</p>
+   <div class="seg" id="segL" role="group" aria-label="Niveli">${[['fillestar','Fillestar'],['mesatar','Mesatar'],['avancuar','I avancuar']].map(x=>`<button data-v="${x[0]}" class="${S.prof.lvl===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+   <div class="seg" id="segS" role="group" aria-label="Stili" style="margin-top:8px">${[['shembuj','Me shembuj'],['analogji','Me analogji'],['hapa','Hap pas hapi']].map(x=>`<button data-v="${x[0]}" class="${S.prof.style===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+   <div id="persOut" style="margin-top:12px">${persText(l)}</div>
+  </div>
+ </div><div>
+  <div class="task" style="--c:${T[k].c}"><b>Ushtrimi:</b> ${l.task}</div>
+  <div class="edbar"><span>${lang}</span><span>Ctrl + Enter = Kontrollo</span></div>
+  <textarea class="ed" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editori i kodit">${esc(S.code[l.id]??l.st)}</textarea>
+  <div class="row"><button class="btn" id="bCheck">Kontrollo zgjidhjen</button>${k!=='web'?'<button class="btn ghost" id="bRun">Ekzekuto</button>':''}<button class="btn ghost" id="bHint">Ndihmë</button><button class="btn ghost" id="bReset">Rivendos</button></div>
+  ${k==='web'?'<iframe class="pv" id="pv" sandbox="allow-same-origin" title="Pamja e faqes"></iframe>':''}
+  <div class="out" id="out"></div>
+  <div class="panel" id="tutor" style="margin-top:16px"><h3>Tutori yt</h3><p class="small muted" style="margin-top:0">Pyet çfarëdo për këtë mësim. Tutori sheh kodin tënd, nivelin dhe stilin që ke zgjedhur.</p>
+   <div class="row" style="margin-top:0"><button class="btn ghost" data-ask="explain">Shpjegoje ndryshe</button><button class="btn ghost" data-ask="debug">Pse nuk kalon kodi im?</button><button class="btn ghost" data-ask="extra">Më jep një ushtrim shtesë</button></div>
+   <form class="ask" id="askF"><input id="askI" placeholder="P.sh. çfarë bën return?" aria-label="Pyetja jote"><button class="btn">Pyet</button></form>
+   <div class="tutor-out" id="tOut"></div></div>
+ </div></div>
+ <div class="pager">${prev?`<a class="btn ghost" href="#${prev.id}">‹ ${esc(prev.s)}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="#${next.id}">${esc(next.s)} ›</a>`:`<a class="btn ghost" href="#teste">Testi i ${T[k].name} ›</a>`}</div>
+ </div></section>`}
+function persText(l){
+ const base=S.prof.lvl==='fillestar'?l.simple:S.prof.lvl==='avancuar'?l.deep:l.th.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').split('. ').slice(0,2).join('. ')+'.';
+ let extra='';
+ if(S.prof.style==='analogji')extra=`<p><b>Analogji:</b> ${esc(l.ana)}</p>`;
+ else if(S.prof.style==='hapa')extra=`<ol>${l.hint.split(/(?<=\.)\s+/).map(s=>`<li>${esc(s)}</li>`).join('')}<li>Shtyp “Kontrollo zgjidhjen” dhe lexo cilët teste dështojnë.</li></ol>`;
+ else extra=`<p><b>Shembull:</b></p><pre><code>${esc(l.ex.split('\n').slice(0,4).join('\n'))}</code></pre>`;
+ return `<p>${esc(base)}</p>${extra}`}
+
+/* ---------- RUNNERS ---------- */
+const WSRC=`self.onmessage=e=>{const {code,tests}=e.data;const logs=[];const fmt=v=>{if(typeof v==='string')return v;try{const j=JSON.stringify(v);return j===undefined?String(v):j}catch(_){return String(v)}};const rep=v=>{try{const j=JSON.stringify(v);return j===undefined?String(v):j}catch(_){return String(v)}};self.console={log:(...a)=>logs.push(a.map(fmt).join(' ')),error:(...a)=>logs.push('Gabim: '+a.map(fmt).join(' ')),warn:(...a)=>logs.push(a.map(fmt).join(' ')),info:(...a)=>logs.push(a.map(fmt).join(' '))};let fns;try{fns=new Function(code+'\\n;return ['+tests.map(t=>'()=>('+t.c+')').join(',')+'];')()}catch(err){postMessage({fatal:err.name+': '+err.message,logs});return}const res=tests.map((t,i)=>{try{const v=fns[i]();return{ok:JSON.stringify(v)===JSON.stringify(t.e),got:rep(v)}}catch(err){return{ok:false,got:err.name+': '+err.message}}});postMessage({res,logs})}`;
+const WURL=URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}));
+function runJS(code,tests){return new Promise(res=>{const w=new Worker(WURL);const t=setTimeout(()=>{w.terminate();res({fatal:'Koha mbaroi (2 sekonda). Mos ke një cikël që nuk ndalon?',logs:[]})},2000);w.onmessage=e=>{clearTimeout(t);w.terminate();res(e.data)};w.onerror=e=>{clearTimeout(t);w.terminate();res({fatal:e.message||'Gabim në kod',logs:[]});e.preventDefault()};w.postMessage({code,tests:tests.map(x=>({c:x.c,e:x.e}))})})}
+let pyP=null;
+function loadPy(){if(pyP)return pyP;pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=async()=>{try{res(await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}))}catch(e){rej(e)}};s.onerror=()=>rej(new Error('Python nuk u ngarkua'));document.head.appendChild(s)});pyP.catch(()=>{pyP=null});return pyP}
+async function runPy(code,tests){
+ const py=await loadPy();const logs=[];py.setStdout({batched:s=>logs.push(s)});py.setStderr({batched:s=>logs.push(s)});
+ const ns=py.globals.get('dict')();const last=m=>String(m).trim().split('\n').filter(Boolean).pop();
+ try{py.runPython(code,{globals:ns})}catch(e){return{fatal:last(e.message),logs}}
+ const res=tests.map(t=>{try{const r=py.runPython(`__r = (${t.c})\n[__r == (${t.e}), repr(__r)]`,{globals:ns});const a=r.toJs();r.destroy&&r.destroy();return{ok:!!a[0],got:a[1]}}catch(e){return{ok:false,got:last(e.message)}}});
+ return{res,logs}}
+function runWeb(code,tests){return new Promise(res=>{const fr=$('#pv');fr.onload=()=>{const d=fr.contentDocument,w=fr.contentWindow;if(!d){res({fatal:'Pamja nuk u lexua',logs:[]});return}res({res:tests.map(t=>{try{return{ok:!!t.f(d,w),got:''}}catch(e){return{ok:false,got:e.message}}}),logs:[]})};fr.srcdoc=code})}
+
+function showOut(l,r,mode){
+ const o=$('#out');let h='';
+ if(r.fatal)h+=`<div class="banner bad">Gabim: ${esc(r.fatal)}</div>`;
+ if(mode==='check'&&r.res){
+  const pass=r.res.filter(x=>x.ok).length,all=r.res.length;
+  h+=`<ul class="tests">${r.res.map((x,i)=>{const t=l.tests[i];const lab=l.t==='web'?esc(t.l):`<span class="mono">${esc(t.c)}</span> → pritet <span class="mono">${esc(l.t==='js'?JSON.stringify(t.e):t.e)}</span>${x.ok?'':`, u mor <span class="mono">${esc(x.got)}</span>`}`;return `<li><b class="${x.ok?'y':'n'}">${x.ok?'✓':'✗'}</b><span>${lab}</span></li>`}).join('')}</ul>`;
+  if(pass===all&&!r.fatal){const first=!S.done[l.id];if(first){S.done[l.id]=Date.now();act('Përfundove: '+l.title,50)}else save();const nx=nextL(l.t)||nextL();h=`<div class="banner ok">Shkëlqyeshëm! Të gjitha ${all} testet kaluan.${first?' +50 XP':''}</div>`+h+(nx?`<a class="btn" href="#${nx.id}">Mësimi tjetër: ${esc(nx.title)}</a>`:`<a class="btn" href="#teste">Kalo te testet</a>`);if(first)$('#mapNote')}
+  else{S.fails[l.id]=(S.fails[l.id]||0)+1;save();h=`<div class="banner bad">${pass} nga ${all} teste kaluan. Lexo çfarë pritej dhe provo sërish.</div>`+h;if(S.fails[l.id]>=2)h+=`<button class="btn ghost" id="bSol">Shiko zgjidhjen</button>`}
+ }
+ if(r.logs&&r.logs.length)h+=`<p class="small muted" style="margin:12px 0 4px">Dalja (console / print):</p><pre><code>${esc(r.logs.join('\n'))}</code></pre>`;
+ else if(mode==='run'&&!r.fatal)h+=`<div class="banner info">Kodi u ekzekutua pa dalje. Përdor ${l.t==='js'?'console.log()':'print()'} për të parë vlera.</div>`;
+ o.innerHTML=h;cur.last=r;
+ const bs=$('#bSol');if(bs)bs.onclick=()=>{o.insertAdjacentHTML('beforeend',`<p class="small muted">Një zgjidhje e mundshme — krahasoje me tënden:</p><pre><code>${esc(l.sol)}</code></pre>`);bs.remove()}}
+async function execute(l,mode){
+ const code=$('#ed').value,o=$('#out');S.code[l.id]=code;save();
+ o.innerHTML=`<div class="banner info">${l.t==='py'&&!pyP?'Po ngarkohet Python në shfletues (vetëm herën e parë, disa sekonda)…':'Duke ekzekutuar…'}</div>`;
+ try{const tests=mode==='check'?l.tests:[];const r=l.t==='js'?await runJS(code,tests):l.t==='py'?await runPy(code,tests):await runWeb(code,l.tests);showOut(l,r,l.t==='web'?'check':mode)}
+ catch(e){o.innerHTML=`<div class="banner bad">${esc(e.message||'Nuk u ekzekutua')}. Kontrollo lidhjen me internetin dhe provo sërish.</div>`}}
+
+/* ---------- TUTOR (Claude) ---------- */
+let sampleP=null,tAbort=null;
+function getSample(){if(!sampleP)sampleP=(window.claude&&claude.use)?claude.use('sample').catch(()=>null):Promise.resolve(null);return sampleP}
+function md(t){let h=esc(t);h=h.replace(/```[a-z]*\n?([\s\S]*?)```/g,(m,c)=>`<pre><code>${c}</code></pre>`);h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');return h.split(/\n{2,}/).map(p=>p.startsWith('<pre>')?p:`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
+async function tutor(l,kind,q){
+ const out=$('#tOut');const lvlName={fillestar:'fillestar i plotë',mesatar:'mesatar',avancuar:'i avancuar'}[S.prof.lvl];const st={shembuj:'me shembuj kodi të shkurtër',analogji:'me analogji nga jeta e përditshme',hapa:'hap pas hapi, me lista të numëruara'}[S.prof.style];
+ const last=cur&&cur.last&&cur.last.res?cur.last.res.map((x,i)=>`${x.ok?'KALOI':'DËSHTOI'}: ${l.tests[i].c||l.tests[i].l}${x.ok?'':' (u mor '+x.got+')'}`).join('\n'):(cur&&cur.last&&cur.last.fatal?'Gabim: '+cur.last.fatal:'Ende pa u kontrolluar.');
+ const ask={explain:'Shpjegoma konceptin e këtij mësimi ndryshe nga teoria, përshtatur me mua.',debug:'Shiko kodin tim dhe rezultatet e testeve. Më thuaj pse nuk kalon dhe më jep një sugjerim që më çon te zgjidhja, pa ma dhënë zgjidhjen e plotë.',extra:'Më jep një ushtrim të ri të ngjashëm, pak më sfidues, me përshkrim dhe 2-3 shembuj hyrje/dalje, pa zgjidhje.'}[kind]||q;
+ const prompt=`Je tutor programimi në platformën CodePath. Përgjigju VETËM në shqip, ngrohtë dhe qartë, maksimum 180 fjalë. Përdor markdown të thjeshtë (**bold**, \`kod\`, blloqe \`\`\`).\nNxënësi${S.prof.name?' quhet '+S.prof.name+' dhe':''} është në nivel ${lvlName}; mëson më mirë ${st}. Qëllimi i tij: ${S.prof.goal||'—'}. Ka përfunduar ${Object.keys(S.done).length}/${L.length} mësime.\nMësimi: ${l.title} (${T[l.t].name}).\nTeoria: ${l.th.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}\nUshtrimi: ${l.task.replace(/<[^>]+>/g,'')}\nKodi i nxënësit:\n\`\`\`\n${$('#ed').value}\n\`\`\`\nRezultatet e testeve:\n${last}\n\nKërkesa: ${ask}`;
+ const sample=await getSample();
+ if(!sample){out.innerHTML=`<div class="banner info">Tutori AI nuk është i disponueshëm në këtë pamje, ndaj po shfaq shpjegimin e integruar.</div>`+(kind==='debug'?`<p><b>Sugjerim:</b> ${esc(l.hint)}</p>`:kind==='extra'?`<p>Provo një variant: ndrysho ushtrimin që të punojë me hyrje të tjera dhe shkruaj vetë 3 teste me ${l.t==='py'?'print()':'console.log()'}.</p>`:persText(l));return}
+ if(tAbort)tAbort.abort();tAbort=new AbortController();out.innerHTML='<p class="muted">Tutori po mendon…</p>';
+ try{const r=await sample(prompt,{signal:tAbort.signal,modelTier:'quick',cache:false,onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text)}
+ catch(e){if(e&&e.name==='AbortError')return;out.innerHTML=`<div class="banner bad">${e&&e.code==='rate_limited'?'Shumë pyetje njëherësh — prit pak dhe provo sërish.':e&&e.code==='not_granted'?'Tutori nuk u lejua. Mund të përdorësh shpjegimin e personalizuar më lart.':'Tutori nuk u përgjigj. Provo sërish.'}</div>`}}
+
+function bindLesson(l){
+ cur={l,last:null};const ed=$('#ed');let dt=0;
+ ed.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const s=ed.selectionStart;ed.setRangeText(l.t==='py'?'    ':'  ',s,ed.selectionEnd,'end')}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();execute(l,'check')}});
+ ed.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{S.code[l.id]=ed.value;save();if(l.t==='web')$('#pv').srcdoc=ed.value},500)});
+ $('#bCheck').onclick=()=>execute(l,'check');if($('#bRun'))$('#bRun').onclick=()=>execute(l,'run');
+ $('#bHint').onclick=()=>{$('#out').innerHTML=`<div class="banner info"><b>Ndihmë:</b> ${esc(l.hint)}</div>`};
+ const rs=$('#bReset');rs.onclick=()=>{if(rs.dataset.c){ed.value=l.st;delete S.code[l.id];save();rs.textContent='Rivendos';delete rs.dataset.c;$('#out').innerHTML='';if(l.t==='web')$('#pv').srcdoc=l.st}else{rs.dataset.c=1;rs.textContent='Konfirmo rivendosjen';setTimeout(()=>{if(rs.isConnected){rs.textContent='Rivendos';delete rs.dataset.c}},3000)}};
+ if(l.t==='web')$('#pv').srcdoc=ed.value;
+ const seg=(id,key)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S.prof[key]=b.dataset.v;save();$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#persOut').innerHTML=persText(l)};
+ seg('#segL','lvl');seg('#segS','style');
+ $('#tutor').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)tutor(l,b.dataset.ask)});
+ $('#askF').onsubmit=e=>{e.preventDefault();const q=$('#askI').value.trim();if(q)tutor(l,'q',q)}}
+
+/* ---------- QUIZ ---------- */
+let qz=null;
+function quizHome(){return `<section class="band"><div class="wrap"><h1>Teste</h1><p class="muted">Gjashtë pyetje për çdo linjë, me shpjegim pas çdo përgjigjeje. Rezultati më i mirë ruhet; çdo përmirësim jep XP.</p><div class="grid3" style="margin-top:20px">${[...Object.keys(Q),'mix'].map(k=>{const t=T[k]||{name:'Test i përzier',c:'var(--ink)'};return `<div class="track" style="--c:${t.c}"><h3 style="margin:0">${t.name}</h3><p class="muted small" style="margin:0">${k==='mix'?'8 pyetje nga të gjitha linjat':'6 pyetje'} · më i miri: ${S.quiz[k]!==undefined?S.quiz[k]+'%':'—'}</p><div class="meter" style="--c:${t.c}"><i style="width:${S.quiz[k]||0}%"></i></div><button class="btn ghost" data-q="${k}">Fillo testin</button></div>`}).join('')}</div><div id="qzBox" class="quiz" style="margin-top:28px"></div></div></section>`}
+function startQuiz(k){const pool=k==='mix'?Object.values(Q).flat().map(x=>x).sort(()=>Math.random()-.5).slice(0,8):Q[k].slice();qz={k,qs:pool,i:0,score:0,ans:false};drawQ()}
+function drawQ(){const b=$('#qzBox');if(!b)return;const t=T[qz.k]||{name:'Test i përzier'};
+ if(qz.i>=qz.qs.length){const p=Math.round(qz.score/qz.qs.length*100),prev=S.quiz[qz.k]||0;let gain=0;if(p>prev){gain=Math.round((p-prev)/10)*10;S.quiz[qz.k]=p;act(`Testi ${t.name}: ${p}%`,gain)}else save();
+  b.innerHTML=`<h2>${p>=80?'Bravo!':p>=50?'Mirë, por mund edhe më mirë.':'Vazhdo të ushtrohesh.'}</h2><p style="font-size:20px"><b>${qz.score}/${qz.qs.length}</b> të sakta (${p}%)${gain?` · +${gain} XP`:''}</p>${p<70&&T[qz.k]?`<p class="muted">Rekomandim: rishiko mësimet e ${t.name}, pastaj provo sërish.</p>`:''}<div class="row"><button class="btn" data-q="${qz.k}">Provo sërish</button><a class="btn ghost" href="#progresi">Shiko progresin</a></div>`;b.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const q=qz.qs[qz.i];b.innerHTML=`<p class="muted small">${t.name} · Pyetja ${qz.i+1} nga ${qz.qs.length}</p><div class="qprog">${qz.qs.map((_,i)=>`<i class="${i<qz.i?'f':''}"></i>`).join('')}</div><h2>${esc(q.q)}</h2>${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}<div id="qFb"></div>`;qz.ans=false}
+function answer(i){if(qz.ans)return;qz.ans=true;const q=qz.qs[qz.i],ok=i===q.a;if(ok)qz.score++;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});$('#qFb').innerHTML=`<div class="banner ${ok?'ok':'bad'}">${ok?'E saktë.':'Jo saktë.'} ${esc(q.w)}</div><button class="btn" id="qNext">${qz.i+1<qz.qs.length?'Pyetja tjetër':'Shiko rezultatin'}</button>`;$('#qNext').focus()}
+
+/* ---------- PROGRESS ---------- */
+function progress(){
+ const done=Object.keys(S.done).length,qv=Object.values(S.quiz),avg=qv.length?Math.round(qv.reduce((a,b)=>a+b,0)/qv.length):null,toN=200-S.xp%200;
+ const fmt=t=>new Date(t).toLocaleString('sq-AL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ return `<section class="band"><div class="wrap"><h1>Progresi${S.prof.name?' i '+esc(S.prof.name):' yt'}</h1><p class="muted">Niveli ${lvl()} · ${toN} XP deri te niveli ${lvl()+1}</p><div class="meter" style="max-width:520px;margin-bottom:24px"><i style="width:${(S.xp%200)/2}%;background:var(--js)"></i></div>
+ <div class="stats"><div class="stat"><span class="muted small">Pikë eksperience</span><b>${S.xp} XP</b></div><div class="stat"><span class="muted small">Mësime të kryera</span><b>${done}/${L.length}</b></div><div class="stat"><span class="muted small">Seria e ditëve</span><b>${streak(S)} ${streak(S)===1?'ditë':'ditë'}</b></div><div class="stat"><span class="muted small">Mesatarja e testeve</span><b>${avg===null?'—':avg+'%'}</b></div></div>
+ <h2 style="margin-top:36px">Sipas linjës</h2>${Object.keys(T).map(k=>`<div style="display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 52px;gap:12px;align-items:center;margin:10px 0"><b>${T[k].name}</b><div class="meter" style="--c:${T[k].c};height:14px;border-radius:7px"><i style="width:${pct(k)}%"></i></div><span class="mono" style="text-align:right">${pct(k)}%</span></div>`).join('')}
+ <h2 style="margin-top:36px">Distinktivat</h2><div class="badges">${BADGES.map(b=>{const on=b.f(S);return `<div class="badge ${on?'':'off'}" style="--c:${b.c}"><div class="sign">${esc(b.s)}</div><b>${b.n}</b><br><span class="muted">${b.d}</span></div>`}).join('')}</div>
+ <div class="two" style="margin-top:36px"><div><h2>Aktiviteti i fundit</h2>${S.log.length?`<ul class="log">${S.log.slice(0,10).map(x=>`<li><span>${esc(x.w)}${x.x?` <b>+${x.x} XP</b>`:''}</span><time>${fmt(x.t)}</time></li>`).join('')}</ul>`:'<p class="muted">Ende asnjë aktivitet. Fillo mësimin e parë nga harta në faqen kryesore.</p>'}</div>
+ <div><h2>Profili i të mësuarit</h2><p class="muted small" style="margin-top:0">Përdoret për shpjegimet e personalizuara dhe tutorin.</p><form id="profF">
+ <div class="field"><label for="pName">Emri</label><input id="pName" value="${esc(S.prof.name)}" autocomplete="given-name"></div>
+ <div class="field"><label for="pLvl">Niveli</label><select id="pLvl">${[['fillestar','Fillestar'],['mesatar','Mesatar'],['avancuar','I avancuar']].map(x=>`<option value="${x[0]}" ${S.prof.lvl===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+ <div class="field"><label for="pSt">Si mëson më mirë</label><select id="pSt">${[['shembuj','Me shembuj kodi'],['analogji','Me analogji'],['hapa','Hap pas hapi']].map(x=>`<option value="${x[0]}" ${S.prof.style===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+ <div class="field"><label for="pGoal">Qëllimi yt</label><input id="pGoal" value="${esc(S.prof.goal)}"></div>
+ <div class="row"><button class="btn">Ruaj profilin</button><button type="button" class="btn ghost" id="bWipe">Fshi progresin</button></div><p id="profMsg" class="small muted" role="status"></p></form></div></div>
+ </div></section>`}
+function bindProgress(){
+ $('#profF').onsubmit=e=>{e.preventDefault();S.prof={name:$('#pName').value.trim().slice(0,40),lvl:$('#pLvl').value,style:$('#pSt').value,goal:$('#pGoal').value.trim().slice(0,120)};save();$('#profMsg').textContent='Profili u ruajt.'};
+ const w=$('#bWipe');w.onclick=()=>{if(w.dataset.c){const p=S.prof;S=blank();S.prof=p;save();render()}else{w.dataset.c=1;w.textContent='Po, fshiji të gjitha';$('#profMsg').textContent='Kjo fshin mësimet, XP, testet dhe kodin e ruajtur. Kliko sërish për ta konfirmuar.'}}}
+
+/* ---------- ROUTER ---------- */
+function render(){
+ const h=location.hash.slice(1)||'kreu',l=L.find(x=>x.id===h),app=$('#app');
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(l&&a.dataset.r==='kurset')));
+ if(tAbort){tAbort.abort();tAbort=null}
+ if(l){app.innerHTML=lesson(l);bindLesson(l);document.title=l.title+' – CodePath'}
+ else if(h==='kurset'){app.innerHTML=courses();document.title='Kurset – CodePath'}
+ else if(h==='teste'){app.innerHTML=quizHome();document.title='Teste – CodePath'}
+ else if(h==='progresi'){app.innerHTML=progress();bindProgress();document.title='Progresi – CodePath'}
+ else{app.innerHTML=home();document.title='CodePath – Interactive Learning'}
+ save()}
+$('#app').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){startQuiz(q.dataset.q);$('#qzBox').scrollIntoView({behavior:'smooth',block:'start'});return}const o=e.target.closest('.opt');if(o){answer(+o.dataset.o);return}if(e.target.id==='qNext'){qz.i++;drawQ()}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+
+/* ---------- SYNC (account storage) ---------- */
+(async()=>{try{if(!window.claude||!claude.use)return;const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/progress');const to=setTimeout(()=>setSync('Llogaria nuk u arrit ende — progresi ruhet në këtë shfletues.'),10000);
+ const snap=await ref.get();clearTimeout(to);if(snap.exists){S=merge(snap.data(),S)}dbRef=ref;setSync('Progresi ruhet në llogarinë tënde dhe të ndjek në çdo pajisje.');await pushDb();
+ const h=location.hash.slice(1);if(!L.find(x=>x.id===h))render();else save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
