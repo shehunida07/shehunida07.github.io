@@ -1,0 +1,78 @@
+{
+  "name": "Nida Shehu",
+  "username": "shehunida07",
+  "email": "",
+  "linkedin": "",
+  "projects": [
+    {
+      "id": "sporteli",
+      "name": "Sa të kushton sporteli?",
+      "repo": "sporteli-cost-calculator",
+      "tests": 5,
+      "facts": [
+        ["Type", "Civic calculator"],
+        ["Method", "Standard Cost Model"],
+        ["Built with", "HTML, CSS, JavaScript"],
+        ["Runtime dependencies", "0"],
+        ["Browser tests", "5"]
+      ],
+      "note": "The app is in Albanian. This page explains it in English."
+    },
+    {
+      "id": "next-please",
+      "name": "Next, please",
+      "repo": "next-please",
+      "tests": 8,
+      "facts": [
+        ["Type", "Queue simulator"],
+        ["Method", "Discrete-event simulation"],
+        ["Checked against", "Erlang C formula"],
+        ["Runtime dependencies", "0"],
+        ["Browser tests", "8"]
+      ],
+      "note": "The app is in English."
+    },
+    {
+      "id": "codepath",
+      "name": "CodePath (Albanian)",
+      "repo": "codepath-albanian",
+      "tests": 17,
+      "facts": [
+        ["Type", "Learning platform"],
+        ["Lessons", "14"],
+        ["Languages taught", "JavaScript, Python, HTML/CSS"],
+        ["Built with", "JavaScript, Pyodide"],
+        ["Browser tests", "17"]
+      ],
+      "note": "The app is in Albanian. This page explains it in English."
+    },
+    {
+      "id": "real-price",
+      "name": "The Real Price",
+      "repo": "real-price",
+      "tests": 8,
+      "facts": [
+        ["Type", "Consumer calculator"],
+        ["Method", "Effective yearly rate"],
+        ["Built with", "HTML, CSS, JavaScript"],
+        ["Data sent to a server", "None"],
+        ["Browser tests", "8"]
+      ],
+      "note": "The app is in English."
+    },
+    {
+      "id": "lulezo",
+      "name": "Lulëzo",
+      "repo": "lulezo",
+      "tests": 5,
+      "facts": [
+        ["Type", "Habit tracker"],
+        ["Growth stages", "5"],
+        ["Image files", "0"],
+        ["Built with", "JavaScript, generated SVG"],
+        ["Browser tests", "5"]
+      ],
+      "note": "The app is in Albanian. This page explains it in English."
+    }
+  ]
+}

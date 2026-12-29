@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodePath (Albanian) | Nida Shehu</title>
+<meta name="description" content="Case study: interactive coding lessons in Albanian that run JavaScript and Python in the browser, with automatic tests.">
+<link rel="canonical" href="https://shehunida07.github.io/work/codepath.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CodePath (Albanian) | Nida Shehu">
+<meta property="og:description" content="Case study: interactive coding lessons in Albanian that run JavaScript and Python in the browser, with automatic tests.">
+<meta property="og:url" content="https://shehunida07.github.io/work/codepath.html">
+<meta property="og:image" content="https://shehunida07.github.io/images/share.png">
+<meta property="og:image:alt" content="Nida Shehu, Economics Informatics student. I start with what a problem costs people.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="/">Nida Shehu</a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#checked">Quality</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article class="case codepath">
+  <header class="case-head">
+    <div class="wrap">
+      <div>
+        <h1>CodePath (Albanian)</h1>
+        <p class="lead">Fourteen coding lessons in Albanian, laid out as a metro map. Learners write real code in the browser and get an answer straight away.</p>
+        <p class="actions">
+          <a class="button" href="/codepath-albanian/">Open the live app</a>
+          <a class="button quiet" href="https://github.com/shehunida07/codepath-albanian">Read the code</a>
+        </p>
+        <p class="note">The app is in Albanian. This page explains it in English.</p>
+      </div>
+      <dl class="receipt facts"><div><dt>Type</dt><dd>Learning platform</dd></div><div><dt>Lessons</dt><dd>14</dd></div><div><dt>Languages taught</dt><dd>JavaScript, Python, HTML/CSS</dd></div><div><dt>Built with</dt><dd>JavaScript, Pyodide</dd></div><div><dt>Browser tests</dt><dd>17</dd></div></dl>
+    </div>
+  </header>
+  <div class="wrap story">
+<figure>
+  <img src="/images/codepath-lesson.webp" width="1200" height="750" alt="A lesson on loops with theory on the left, and a code editor with four passing tests on the right.">
+  <figcaption>A lesson on loops. The learner's function has passed all four tests and earned 50 points.</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Most interactive coding courses are in English. A beginner in Albania has to follow the lesson's language and the programming language at the same time, and the first one can hide the second.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>Each programming language is a metro line and each lesson is a station. The map shows what comes next and how far you have come without a menu or a syllabus.</p>
+    <p>Every station works the same way: a short explanation, an example, an exercise, then tests that show what was expected and what the code returned.</p>
+    <img src="/images/codepath-map.webp" width="1200" height="376" alt="Metro map: six JavaScript stations, four Python stations and four web stations." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>Running code safely</h2>
+  <div>
+    <p>Learners write mistakes, and that is the point. No code is sent to a server. Each language runs in its own way inside the browser.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="How each language runs">
+    <table>
+      <thead><tr><th scope="col">Language</th><th scope="col">How it runs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">JavaScript</th><td>In a separate worker, stopped after two seconds, so an endless loop cannot freeze the page</td></tr>
+        <tr><th scope="row">Python</th><td>In Pyodide, a full Python that runs in the browser and downloads on first use</td></tr>
+        <tr><th scope="row">HTML and CSS</th><td>In a sandboxed frame, with the tests reading the finished page</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Explain the same idea in several ways</h3>
+    <p>Learners choose a level and a style: examples, analogies, or step by step. The explanation changes to match.</p>
+    <h3>Offer the solution, but not at once</h3>
+    <p>A model solution appears only after two failed attempts, so there is always a way forward and still a reason to try.</p>
+    <h3>Prove that every exercise is fair</h3>
+    <p>The tests take all 14 lessons as a learner would: fail twice, open the model solution, submit it, and expect it to pass.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>The lesson page has a tutor box. Its AI replies work only when the app runs inside Claude. On the public site it shows the built-in explanation, and says so.</li>
+      <li>Progress is saved in one browser and does not follow you to another device.</li>
+      <li>Fourteen lessons are an introduction, not a full course.</li>
+    </ul>
+    <p>This is an independent student project, not affiliated with CodePath.org.</p>
+  </div>
+</section>
+
+  </div>
+</article>
+<nav class="next real-price" aria-label="Next project">
+  <a href="/work/real-price.html"><span class="wrap"><small>Next project</small> The Real Price</span></a>
+</nav>
+
+</main>
+<footer class="foot wrap">
+  <p>© 2026 Nida Shehu, Tirana</p>
+  <p>No cookies, no trackers. <a href="https://github.com/shehunida07/shehunida07.github.io">Source code of this site</a></p>
+</footer>
+</body>
+</html>

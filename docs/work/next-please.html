@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next, please | Nida Shehu</title>
+<meta name="description" content="Case study: a waiting-line simulator that finds the cheapest number of counters for a public office once people's time is counted.">
+<link rel="canonical" href="https://shehunida07.github.io/work/next-please.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Next, please | Nida Shehu">
+<meta property="og:description" content="Case study: a waiting-line simulator that finds the cheapest number of counters for a public office once people's time is counted.">
+<meta property="og:url" content="https://shehunida07.github.io/work/next-please.html">
+<meta property="og:image" content="https://shehunida07.github.io/images/share.png">
+<meta property="og:image:alt" content="Nida Shehu, Economics Informatics student. I start with what a problem costs people.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="/">Nida Shehu</a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#checked">Quality</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article class="case next-please">
+  <header class="case-head">
+    <div class="wrap">
+      <div>
+        <h1>Next, please</h1>
+        <p class="lead">How many counters should a public office open? A simulator that counts the cost of staff and the cost of everyone's time in line.</p>
+        <p class="actions">
+          <a class="button" href="/next-please/">Open the live app</a>
+          <a class="button quiet" href="https://github.com/shehunida07/next-please">Read the code</a>
+        </p>
+        <p class="note">The app is in English.</p>
+      </div>
+      <dl class="receipt facts"><div><dt>Type</dt><dd>Queue simulator</dd></div><div><dt>Method</dt><dd>Discrete-event simulation</dd></div><div><dt>Checked against</dt><dd>Erlang C formula</dd></div><div><dt>Runtime dependencies</dt><dd>0</dd></div><div><dt>Browser tests</dt><dd>8</dd></div></dl>
+    </div>
+  </header>
+  <div class="wrap story">
+<figure>
+  <img src="/images/next-please.webp" width="1200" height="750" alt="The simulated office with sixteen people waiting for three counters, and controls on the left.">
+  <figcaption>11:43 on a simulated day with three counters open. Orange dots have waited more than 15 minutes.</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Opening another counter has a cost that appears in the budget. Not opening it has a cost too, but visitors pay it in time, so it appears nowhere. A decision based only on the budget will always favour long lines.</p>
+    <p><a href="/work/sporteli.html">Sa të kushton sporteli?</a> puts a price on one person's visit. This project asks what the office should do about it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>The app plays a day in the office, person by person. Then it repeats 120 days for every number of counters from one to ten, and adds up both costs.</p>
+    <dl class="formula">
+      <div><dt>Staff</dt><dd>counters × hours open × cost of a staff hour</dd></div>
+      <div><dt>People's time</dt><dd>hours spent waiting × value of a visitor hour</dd></div>
+      <div><dt>Full cost</dt><dd>staff + people's time</dd></div>
+    </dl>
+    <img src="/images/next-please-chart.webp" width="1200" height="640" alt="The app's advice to open four counters, not three, beside a bar chart of the full daily cost for one to ten counters." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>What it shows</h2>
+  <div>
+    <h3>Lines do not grow evenly</h3>
+    <p>With the starting settings, the average wait is about one minute with four counters, six with three, and almost an hour with two.</p>
+    <h3>Just enough counters is not the cheapest choice</h3>
+    <p>Three counters can handle the visitors. A fourth still pays for itself: it adds about 4,000 lek a day in staff and gives visitors back time worth about 6,800.</p>
+    <h3>One shared line is faster</h3>
+    <p>With three counters, a line at each one raises the average wait from 6.1 to 7.4 minutes with the same staff.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Check the simulation against theory</h3>
+    <p>A simulation can look convincing and still be wrong. The tests compare it with the Erlang C formula from queueing theory, and the waiting times agree within 3%.</p>
+    <h3>Compare options fairly</h3>
+    <p>Every option meets exactly the same visitors, so a difference in cost comes from the number of counters and not from luck.</p>
+    <h3>Let people watch it happen</h3>
+    <p>An average hides the bad hours. The day can be played, paused and moved through, and each dot changes colour as the person waits.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>It has no busy hours, breaks or appointments, and nobody gives up and leaves.</li>
+      <li>The settings are examples. No real office's data has been used.</li>
+      <li>It values staff and visitor time at the average wage unless you change it.</li>
+    </ul>
+    <p>It helps people understand waiting lines. It should not be used to set a real schedule.</p>
+  </div>
+</section>
+
+  </div>
+</article>
+<nav class="next codepath" aria-label="Next project">
+  <a href="/work/codepath.html"><span class="wrap"><small>Next project</small> CodePath (Albanian)</span></a>
+</nav>
+
+</main>
+<footer class="foot wrap">
+  <p>© 2026 Nida Shehu, Tirana</p>
+  <p>No cookies, no trackers. <a href="https://github.com/shehunida07/shehunida07.github.io">Source code of this site</a></p>
+</footer>
+</body>
+</html>

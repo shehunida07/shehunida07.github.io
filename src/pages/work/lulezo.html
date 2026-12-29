@@ -1,0 +1,50 @@
+<!--{"title": "Lulëzo | Nida Shehu", "description": "Case study: a habit tracker drawn as a garden, where every flower is generated from the user's own streak.", "project": "lulezo", "lead": "\"Bloom\" in Albanian. A habit tracker drawn as a garden, where every flower grows with your streak."}-->
+<figure>
+  <img src="/images/lulezo.webp" width="1200" height="750" alt="A pastel garden with five habits at different stages of growth.">
+  <figcaption>The garden with its sample habits, such as "Read 20 pages" and "Drink 8 glasses of water".</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Most habit trackers are checklists. They record progress well, but a row of ticks gives you little reason to come back tomorrow.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>Make progress something you would be sorry to lose. Each habit is a flower with five stages, and the days in a row decide which one you see.</p>
+    <ol class="stages">
+      <li><img src="/images/stage-0.svg" width="160" height="230" alt=""><b>Seed</b> Day 0</li>
+      <li><img src="/images/stage-1.svg" width="160" height="230" alt=""><b>Sprout</b> Day 1</li>
+      <li><img src="/images/stage-2.svg" width="160" height="230" alt=""><b>Bud</b> Day 3</li>
+      <li><img src="/images/stage-3.svg" width="160" height="230" alt=""><b>Flower</b> Day 7</li>
+      <li><img src="/images/stage-4.svg" width="160" height="230" alt=""><b>Full bloom</b> Day 14</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Draw the garden with code</h3>
+    <p>There are no picture files. Each flower is generated from the habit's colour and streak, so any colour works at every stage and the page stays small.</p>
+    <h3>Rest days are not failures</h3>
+    <p>Users choose which days a habit applies to. A day off never breaks a streak.</p>
+    <h3>Forgive small mistakes</h3>
+    <p>Past days can be corrected in the week view, and a deleted habit can be brought back with one click.</p>
+    <img src="/images/lulezo-stats.webp" width="1200" height="750" alt="Statistics page with a twelve-week heatmap and completion bars for each habit." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>Data lives in one browser. Clearing its site data clears the garden, and there is no sync or export.</li>
+      <li>There are no reminders.</li>
+      <li>I have no evidence yet that the garden helps people keep habits longer. Testing that with real users is the next step.</li>
+    </ul>
+  </div>
+</section>

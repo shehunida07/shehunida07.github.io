@@ -1,0 +1,62 @@
+<!--{"title": "CodePath (Albanian) | Nida Shehu", "description": "Case study: interactive coding lessons in Albanian that run JavaScript and Python in the browser, with automatic tests.", "project": "codepath", "lead": "Fourteen coding lessons in Albanian, laid out as a metro map. Learners write real code in the browser and get an answer straight away."}-->
+<figure>
+  <img src="/images/codepath-lesson.webp" width="1200" height="750" alt="A lesson on loops with theory on the left, and a code editor with four passing tests on the right.">
+  <figcaption>A lesson on loops. The learner's function has passed all four tests and earned 50 points.</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Most interactive coding courses are in English. A beginner in Albania has to follow the lesson's language and the programming language at the same time, and the first one can hide the second.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>Each programming language is a metro line and each lesson is a station. The map shows what comes next and how far you have come without a menu or a syllabus.</p>
+    <p>Every station works the same way: a short explanation, an example, an exercise, then tests that show what was expected and what the code returned.</p>
+    <img src="/images/codepath-map.webp" width="1200" height="376" alt="Metro map: six JavaScript stations, four Python stations and four web stations." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>Running code safely</h2>
+  <div>
+    <p>Learners write mistakes, and that is the point. No code is sent to a server. Each language runs in its own way inside the browser.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="How each language runs">
+    <table>
+      <thead><tr><th scope="col">Language</th><th scope="col">How it runs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">JavaScript</th><td>In a separate worker, stopped after two seconds, so an endless loop cannot freeze the page</td></tr>
+        <tr><th scope="row">Python</th><td>In Pyodide, a full Python that runs in the browser and downloads on first use</td></tr>
+        <tr><th scope="row">HTML and CSS</th><td>In a sandboxed frame, with the tests reading the finished page</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Explain the same idea in several ways</h3>
+    <p>Learners choose a level and a style: examples, analogies, or step by step. The explanation changes to match.</p>
+    <h3>Offer the solution, but not at once</h3>
+    <p>A model solution appears only after two failed attempts, so there is always a way forward and still a reason to try.</p>
+    <h3>Prove that every exercise is fair</h3>
+    <p>The tests take all 14 lessons as a learner would: fail twice, open the model solution, submit it, and expect it to pass.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>The lesson page has a tutor box. Its AI replies work only when the app runs inside Claude. On the public site it shows the built-in explanation, and says so.</li>
+      <li>Progress is saved in one browser and does not follow you to another device.</li>
+      <li>Fourteen lessons are an introduction, not a full course.</li>
+    </ul>
+    <p>This is an independent student project, not affiliated with CodePath.org.</p>
+  </div>
+</section>

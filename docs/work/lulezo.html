@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lulëzo | Nida Shehu</title>
+<meta name="description" content="Case study: a habit tracker drawn as a garden, where every flower is generated from the user's own streak.">
+<link rel="canonical" href="https://shehunida07.github.io/work/lulezo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lulëzo | Nida Shehu">
+<meta property="og:description" content="Case study: a habit tracker drawn as a garden, where every flower is generated from the user's own streak.">
+<meta property="og:url" content="https://shehunida07.github.io/work/lulezo.html">
+<meta property="og:image" content="https://shehunida07.github.io/images/share.png">
+<meta property="og:image:alt" content="Nida Shehu, Economics Informatics student. I start with what a problem costs people.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="/">Nida Shehu</a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#checked">Quality</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article class="case lulezo">
+  <header class="case-head">
+    <div class="wrap">
+      <div>
+        <h1>Lulëzo</h1>
+        <p class="lead">"Bloom" in Albanian. A habit tracker drawn as a garden, where every flower grows with your streak.</p>
+        <p class="actions">
+          <a class="button" href="/lulezo/">Open the live app</a>
+          <a class="button quiet" href="https://github.com/shehunida07/lulezo">Read the code</a>
+        </p>
+        <p class="note">The app is in Albanian. This page explains it in English.</p>
+      </div>
+      <dl class="receipt facts"><div><dt>Type</dt><dd>Habit tracker</dd></div><div><dt>Growth stages</dt><dd>5</dd></div><div><dt>Image files</dt><dd>0</dd></div><div><dt>Built with</dt><dd>JavaScript, generated SVG</dd></div><div><dt>Browser tests</dt><dd>5</dd></div></dl>
+    </div>
+  </header>
+  <div class="wrap story">
+<figure>
+  <img src="/images/lulezo.webp" width="1200" height="750" alt="A pastel garden with five habits at different stages of growth.">
+  <figcaption>The garden with its sample habits, such as "Read 20 pages" and "Drink 8 glasses of water".</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Most habit trackers are checklists. They record progress well, but a row of ticks gives you little reason to come back tomorrow.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>Make progress something you would be sorry to lose. Each habit is a flower with five stages, and the days in a row decide which one you see.</p>
+    <ol class="stages">
+      <li><img src="/images/stage-0.svg" width="160" height="230" alt=""><b>Seed</b> Day 0</li>
+      <li><img src="/images/stage-1.svg" width="160" height="230" alt=""><b>Sprout</b> Day 1</li>
+      <li><img src="/images/stage-2.svg" width="160" height="230" alt=""><b>Bud</b> Day 3</li>
+      <li><img src="/images/stage-3.svg" width="160" height="230" alt=""><b>Flower</b> Day 7</li>
+      <li><img src="/images/stage-4.svg" width="160" height="230" alt=""><b>Full bloom</b> Day 14</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Draw the garden with code</h3>
+    <p>There are no picture files. Each flower is generated from the habit's colour and streak, so any colour works at every stage and the page stays small.</p>
+    <h3>Rest days are not failures</h3>
+    <p>Users choose which days a habit applies to. A day off never breaks a streak.</p>
+    <h3>Forgive small mistakes</h3>
+    <p>Past days can be corrected in the week view, and a deleted habit can be brought back with one click.</p>
+    <img src="/images/lulezo-stats.webp" width="1200" height="750" alt="Statistics page with a twelve-week heatmap and completion bars for each habit." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>Data lives in one browser. Clearing its site data clears the garden, and there is no sync or export.</li>
+      <li>There are no reminders.</li>
+      <li>I have no evidence yet that the garden helps people keep habits longer. Testing that with real users is the next step.</li>
+    </ul>
+  </div>
+</section>
+
+  </div>
+</article>
+<nav class="next sporteli" aria-label="Next project">
+  <a href="/work/sporteli.html"><span class="wrap"><small>Next project</small> Sa të kushton sporteli?</span></a>
+</nav>
+
+</main>
+<footer class="foot wrap">
+  <p>© 2026 Nida Shehu, Tirana</p>
+  <p>No cookies, no trackers. <a href="https://github.com/shehunida07/shehunida07.github.io">Source code of this site</a></p>
+</footer>
+</body>
+</html>

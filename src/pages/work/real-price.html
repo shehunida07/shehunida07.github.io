@@ -1,0 +1,52 @@
+<!--{"title":"The Real Price | Nida Shehu","description":"Case study: a calculator that compares instalment offers by their full cost and true yearly rate, with fees included.","project":"real-price","lead":"\"0% interest\" can still cost money. A calculator that compares two instalment offers and shows what each one really costs."}-->
+<figure>
+  <img src="/images/real-price.webp" width="1200" height="750" alt="Two offers drawn as shop tags below the verdict that Offer A costs 90 euros less.">
+  <figcaption>Two invented offers for the same €600 phone. The one with the smaller monthly payment costs €90 more.</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Instalments are advertised by the monthly payment. That number hides the two that matter: how much you pay in total, and how expensive the borrowing is.</p>
+    <p>A €30 fee on a €600 phone sounds small. Repaid over six months with "no interest", it is the same as borrowing at about 19% a year.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>Enter the cash price and two offers. The page answers in one sentence which costs less, then shows the full amount, the extra cost and the yearly rate for each.</p>
+    <dl class="formula">
+      <div><dt>What you receive</dt><dd>price − deposit − one-time fee</dd></div>
+      <div><dt>What you pay later</dt><dd>every monthly payment and monthly fee</dd></div>
+      <div><dt>True yearly rate</dt><dd>the rate that makes both worth the same today</dd></div>
+    </dl>
+    <p>No direct formula gives that rate when there are several payments. The app finds it by bisection: it guesses, checks which side the answer is on, and halves the range until the result is precise.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Answer first, numbers second</h3>
+    <p>The verdict is the largest text on the page after the title. Someone in a shop needs a sentence, not a table.</p>
+    <h3>Show both cost and rate</h3>
+    <p>They can disagree. In the example, both offers borrow at almost the same rate, yet one adds four times as much to the price because it lasts longer.</p>
+    <h3>Share without a server</h3>
+    <p>A comparison can be sent as a link, with the numbers stored in the link itself. Damaged links are ignored safely.</p>
+    <h3>Refuse to answer nonsense</h3>
+    <p>If the payments add up to less than the price, the page says so instead of showing a strange result.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>It assumes equal months and payments made on time.</li>
+      <li>Insurance and late charges count only if you enter them as fees.</li>
+      <li>It has not been tried with real shoppers or real contracts.</li>
+    </ul>
+    <p>It is a calculator, not financial advice.</p>
+  </div>
+</section>

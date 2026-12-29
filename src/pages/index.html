@@ -1,0 +1,115 @@
+<!--{"title": "Nida Shehu | Economics Informatics student building digital products", "description": "Portfolio of Nida Shehu, an Economics Informatics student in Tirana. Civic tools, learning software and thoughtful product design, with live demos."}-->
+<section class="hero wrap">
+  <div class="pitch">
+    <h1>I start with what a problem costs people. Then I build the fix.</h1>
+    <p class="lead">I'm Nida Shehu, an Economics Informatics student in Tirana. I turn everyday problems into digital products you can open and use, built with AI-assisted development.</p>
+    <p class="actions"><a class="button" href="#work">See the work</a> <a class="button quiet" href="{{github}}">GitHub</a></p>
+  </div>
+
+  <div class="receipt" id="receipt">
+    <h2>What did your last visit to a public office cost?</h2>
+    <div class="control">
+      <label for="wait">Time spent waiting</label><output id="waitOut" for="wait">1 h</output>
+      <input id="wait" type="range" min="0" max="300" step="5" value="60">
+    </div>
+    <div class="control">
+      <label for="trips">Trips needed</label><output id="tripsOut" for="trips">2</output>
+      <input id="trips" type="range" min="1" max="10" step="1" value="2">
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Time lost, with travel</dt><dd id="time">3 h 20 min</dd></div>
+      <div><dt>Value of that time</dt><dd id="value">1,707 lek</dd></div>
+      <div><dt>Bus fares</dt><dd id="fares">160 lek</dd></div>
+      <div class="total"><dt>Total</dt><dd id="total">1,867 lek</dd></div>
+      <div><dt>The same task online</dt><dd>128 lek</dd></div>
+    </dl>
+    <p class="note">Assumes 40 minutes of travel and an 80 lek fare per trip, 15 minutes online, and a gross wage of 90,119 lek a month. The <a href="{{sporteli.page}}">full calculator</a> lets you change all of it.</p>
+  </div>
+</section>
+
+<section class="work wrap" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
+
+  <article class="panel wide sporteli">
+    <div class="text">
+      <h3><a href="{{sporteli.page}}">Sa të kushton sporteli?</a></h3>
+      <p>Queues at public offices never appear on anyone's bill. This calculator puts a price on them, using a simplified version of the model governments use to measure red tape.</p>
+      <p class="links"><a href="{{sporteli.page}}">Read the case study</a> <a href="{{sporteli.demo}}">Open the app</a></p>
+    </div>
+    <img src="/images/sporteli.webp" width="1200" height="750" alt="The calculator: a form on the left, and on the right a visit that cost 1,867 lek and 3 hours 20 minutes, against 15 minutes online." fetchpriority="low">
+  </article>
+
+  <article class="panel wide next-please">
+    <div class="text">
+      <h3><a href="{{next-please.page}}">Next, please</a></h3>
+      <p>How many counters should a public office open? This simulator plays out a day of visitors and finds the cheapest answer once people's lost time is counted.</p>
+      <p class="links"><a href="{{next-please.page}}">Read the case study</a> <a href="{{next-please.demo}}">Open the app</a></p>
+    </div>
+    <img src="/images/next-please.webp" width="1200" height="750" alt="Sixteen people waiting for three counters, coloured by how long they have waited." loading="lazy">
+  </article>
+
+  <article class="panel wide codepath">
+    <div class="text">
+      <h3><a href="{{codepath.page}}">CodePath (Albanian)</a></h3>
+      <p>Most coding courses ask beginners in Albania to learn in English first. This one is in Albanian, laid out as a metro map, and runs real JavaScript and Python in the browser.</p>
+      <p class="links"><a href="{{codepath.page}}">Read the case study</a> <a href="{{codepath.demo}}">Open the app</a></p>
+    </div>
+    <img src="/images/codepath-map.webp" width="1200" height="376" alt="A metro map with three lines, JavaScript, Python and Web. Each station is a lesson." loading="lazy">
+  </article>
+
+  <article class="panel real-price">
+    <div class="text">
+      <h3><a href="{{real-price.page}}">The Real Price</a></h3>
+      <p>"0% interest" can still cost money. Compare two instalment offers and see what each one really costs.</p>
+      <p class="links"><a href="{{real-price.page}}">Read the case study</a> <a href="{{real-price.demo}}">Open the app</a></p>
+    </div>
+    <img src="/images/real-price-verdict.webp" width="1200" height="480" alt="The verdict: Offer A costs 90 euros less, above two offers drawn as shop tags." loading="lazy">
+  </article>
+
+  <article class="panel lulezo">
+    <div class="text">
+      <h3><a href="{{lulezo.page}}">Lulëzo</a></h3>
+      <p>A habit tracker drawn as a garden. Every habit is a flower, and it grows for as long as you keep going.</p>
+      <p class="links"><a href="{{lulezo.page}}">Read the case study</a> <a href="{{lulezo.demo}}">Open the app</a></p>
+    </div>
+    <img src="/images/lulezo-garden.webp" width="1200" height="480" alt="Five flowers at different stages of growth on a green hill, one for each habit." loading="lazy">
+  </article>
+</section>
+
+<section class="checked wrap" id="checked" aria-labelledby="checked-title">
+  <div>
+    <h2 id="checked-title">Built to be checked</h2>
+    <p>These products are built with AI assistance, mainly Claude. That makes proof important, so {{tests}} automated tests use the apps the way a person would.</p>
+    <p>Every case study also lists what the project cannot do yet.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Test summary">
+  <table>
+    <thead><tr><th scope="col">Project</th><th scope="col">Tests</th><th scope="col">What they prove</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sa të kushton sporteli?</th><td>{{sporteli.tests}}</td><td>Results follow the published formula, and impossible inputs are handled</td></tr>
+      <tr><th scope="row">Next, please</th><td>{{next-please.tests}}</td><td>The simulation agrees with queueing theory within 3%</td></tr>
+      <tr><th scope="row">CodePath (Albanian)</th><td>{{codepath.tests}}</td><td>All 14 exercises can be solved, and an endless loop cannot freeze the page</td></tr>
+      <tr><th scope="row">The Real Price</th><td>{{real-price.tests}}</td><td>Rates are right wherever the exact answer is known</td></tr>
+      <tr><th scope="row">Lulëzo</th><td>{{lulezo.tests}}</td><td>Progress survives a reload, and deleted habits can be restored</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="about wrap" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div>
+    <p class="lead">Economics taught me to ask who pays for a bad process. Informatics gives me a way to change it.</p>
+    <p>I study Economics Informatics in Tirana, Albania. I'm drawn to software and app development, AI and automation, and building products from nothing. Several of my projects deal with public services and education.</p>
+    <p>Next, I plan to deepen my own programming, starting with C and C++.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let's build something useful</h2>
+    <p class="lead">I'm open to internships, international programs, scholarships and collaborations.</p>
+    <p class="actions">{{contact}}</p>
+  </div>
+</section>
+<script src="/js/receipt.js" defer></script>

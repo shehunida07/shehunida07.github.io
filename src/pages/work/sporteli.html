@@ -1,0 +1,51 @@
+<!--{"title": "Sa të kushton sporteli? | Nida Shehu", "description": "Case study: a calculator that prices the time and transport citizens spend at public offices, and compares it with an online service.", "project": "sporteli", "lead": "\"What does the counter cost you?\" A calculator that prices the time and fares people spend at public offices, and compares them with doing the same task online."}-->
+<figure>
+  <img src="/images/sporteli.webp" width="1200" height="750" alt="The calculator with a form on the left and the result on the right.">
+  <figcaption>The default visit: 1,867 lek and 3 hours 20 minutes at the counter (coral bar), against 15 minutes online (pale bar).</figcaption>
+</figure>
+
+<section>
+  <h2>The problem</h2>
+  <div>
+    <p>Putting a public service online has a visible price for the government. Leaving it at a counter also has a price, but citizens pay it in hours and bus fares, and nobody sends them a bill.</p>
+    <p>A cost that nobody sees is easy to leave out of the discussion.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <div>
+    <p>The user describes one real visit: where they live, how they travelled, how long they waited, and how many trips it took. The answer is one large number. The page then multiplies that visit across a city.</p>
+    <p>The calculation is a simplified version of the Standard Cost Model, which is used to measure administrative burden.</p>
+    <dl class="formula">
+      <div><dt>Time lost</dt><dd>(travel + waiting) × visits</dd></div>
+      <div><dt>Value of time</dt><dd>hours × gross monthly wage ÷ 176</dd></div>
+      <div><dt>Total cost</dt><dd>value of time + transport × visits</dd></div>
+      <div><dt>Saving online</dt><dd>total cost − value of the online time</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions that mattered</h2>
+  <div>
+    <h3>Show the assumptions</h3>
+    <p>The wage, the fare and the online time can all be changed. A number people cannot question is a number they will not trust.</p>
+    <h3>Start from one person</h3>
+    <p>"Three hours of your day" means more than a national estimate. The city-wide figure comes second, once the first number feels real.</p>
+    <h3>Let the user choose what to share</h3>
+    <p>Inputs stay in the browser. They leave it only if the user clicks through to a short anonymous survey, which opens with the answers filled in.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What it cannot do yet</h2>
+  <div>
+    <ul>
+      <li>Transport costs are approximate starting values, so results are estimates.</li>
+      <li>It values every hour at the average wage, which overstates the cost for some people and understates it for others.</li>
+      <li>It does not include what an online service costs to build and run.</li>
+    </ul>
+    <p>This is an independent student project, not an official page of the Municipality of Tirana.</p>
+  </div>
+</section>
