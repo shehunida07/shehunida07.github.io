@@ -36,13 +36,13 @@
       "id": "codepath",
       "name": "CodePath (Albanian)",
       "repo": "codepath-albanian",
-      "tests": 17,
+      "tests": 18,
       "facts": [
         ["Type", "Learning platform"],
         ["Lessons", "14"],
         ["Languages taught", "JavaScript, Python, HTML/CSS"],
         ["Built with", "JavaScript, Pyodide"],
-        ["Browser tests", "17"]
+        ["Browser tests", "18"]
       ],
       "note": "The app is in Albanian. This page explains it in English."
     },

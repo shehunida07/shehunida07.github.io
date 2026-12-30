@@ -51,10 +51,8 @@ The tests check that:
 
 Automated accessibility rules cannot find every problem, so they do not replace testing with people.
 
-## How it was made
+## Fonts
 
-The design, text and code were built with AI assistance (Claude), under my direction.
-
-Fonts: Familjen Grotesk and Atkinson Hyperlegible Next, under the SIL Open Font License. Licences are in `src/fonts/`.
+Familjen Grotesk and Atkinson Hyperlegible Next, under the SIL Open Font License. Licences are in `src/fonts/`.
 
 © 2026 Nida Shehu
